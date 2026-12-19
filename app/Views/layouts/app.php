@@ -70,7 +70,14 @@ foreach (['success' => 'Berhasil', 'error' => 'Gagal', 'warning' => 'Perhatian',
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= base_url('assets/app.css') ?>?v=<?= @filemtime(FCPATH . 'assets/app.css') ?: 1 ?>">
-    <script>window.__FLASH_TOASTS__ = <?= json_encode($flashToasts, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
+    <script>
+        (function () {
+            if (localStorage.getItem('sim-revit-theme') === 'dark') document.documentElement.classList.add('dark');
+            var acc = localStorage.getItem('sim-revit-accent') || 'ios-blue';
+            if (acc && acc !== 'neutral') document.documentElement.setAttribute('data-accent', acc);
+        })();
+        window.__FLASH_TOASTS__ = <?= json_encode($flashToasts, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+    </script>
     <script defer src="<?= base_url('assets/app.js') ?>?v=<?= @filemtime(FCPATH . 'assets/app.js') ?: 1 ?>"></script>
 </head>
 <body class="h-full bg-background text-foreground" x-data>
@@ -199,6 +206,32 @@ foreach (['success' => 'Berhasil', 'error' => 'Gagal', 'warning' => 'Perhatian',
                     <span>Cari cepat...</span>
                     <kbd class="rounded border border-border bg-background px-1 text-[10px] font-mono">Ctrl K</kbd>
                 </button>
+
+                <!-- Pilihan Warna UI (Biru iOS, Monokrom, Emerald, Violet, Amber, Rose) -->
+                <div class="relative" x-data="{ open: false }" @keydown.escape.window="open = false">
+                    <button type="button" @click="open = !open"
+                            class="btn btn-ghost btn-sm h-8 px-2 gap-1.5 text-xs"
+                            title="Pilih warna tema UI" aria-label="Pilih warna tema UI">
+                        <span class="h-3.5 w-3.5 rounded-full border border-border shrink-0 bg-primary"></span>
+                        <span class="hidden sm:inline text-muted-foreground">Warna</span>
+                        <?= lucide('chevron-down', 13, 'text-muted-foreground') ?>
+                    </button>
+                    <div x-show="open" x-cloak @click.outside="open = false"
+                         class="absolute right-0 mt-1.5 w-48 rounded-lg border border-border bg-popover p-1.5 z-50">
+                        <div class="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Warna Tema UI</div>
+                        <template x-for="c in $store.theme.accents" :key="c.id">
+                            <button type="button"
+                                    @click="$store.theme.setAccent(c.id); open = false"
+                                    class="w-full flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-xs hover:bg-accent transition-colors">
+                                <span class="flex items-center gap-2">
+                                    <span class="h-3.5 w-3.5 rounded-full border border-black/15 dark:border-white/20 shrink-0" :style="'background:' + c.swatch"></span>
+                                    <span x-text="c.label"></span>
+                                </span>
+                                <span x-show="$store.theme.accent === c.id" class="text-primary"><?= lucide('check', 13) ?></span>
+                            </button>
+                        </template>
+                    </div>
+                </div>
 
                 <button type="button" @click="$store.theme.toggle()"
                         class="btn btn-ghost btn-icon h-8 w-8" aria-label="Ubah tema gelap/terang" title="Ubah mode gelap/terang">

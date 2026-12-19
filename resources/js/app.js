@@ -1,9 +1,15 @@
 import Alpine from 'alpinejs';
 import { computePosition, flip, shift, offset } from '@floating-ui/dom';
 
-// Dark mode initializer
+// Dark mode & Accent color initializer
 if (localStorage.getItem('sim-revit-theme') === 'dark') {
   document.documentElement.classList.add('dark');
+}
+const savedAccent = localStorage.getItem('sim-revit-accent') || 'ios-blue';
+if (savedAccent && savedAccent !== 'neutral') {
+  document.documentElement.setAttribute('data-accent', savedAccent);
+} else {
+  document.documentElement.removeAttribute('data-accent');
 }
 
 // Rupiah Normalization Helpers (String-safe, Indonesian format: 1.234.567 or 1.234.567,50)
@@ -88,13 +94,35 @@ Alpine.store('toast', {
   },
 });
 
-// Theme Store (Light / Matte Black Dark)
+// Theme Store (Light / Matte Black Dark + Accent Palette)
 Alpine.store('theme', {
   dark: document.documentElement.classList.contains('dark'),
+  accent: localStorage.getItem('sim-revit-accent') || 'ios-blue',
+  accents: [
+    { id: 'ios-blue', label: 'Biru iOS', swatch: '#007AFF' },
+    { id: 'neutral', label: 'Monokrom', swatch: '#1c1c1c' },
+    { id: 'emerald', label: 'Hijau Emerald', swatch: '#059669' },
+    { id: 'violet', label: 'Ungu Violet', swatch: '#7C3AED' },
+    { id: 'amber', label: 'Oranye Amber', swatch: '#D97706' },
+    { id: 'rose', label: 'Merah Rose', swatch: '#E11D48' },
+  ],
   toggle() {
     this.dark = !this.dark;
     document.documentElement.classList.toggle('dark', this.dark);
     localStorage.setItem('sim-revit-theme', this.dark ? 'dark' : 'light');
+  },
+  setAccent(id) {
+    this.accent = id;
+    localStorage.setItem('sim-revit-accent', id);
+    if (id === 'neutral') {
+      document.documentElement.removeAttribute('data-accent');
+    } else {
+      document.documentElement.setAttribute('data-accent', id);
+    }
+  },
+  currentSwatch() {
+    const found = this.accents.find((a) => a.id === this.accent);
+    return found ? found.swatch : '#007AFF';
   },
 });
 

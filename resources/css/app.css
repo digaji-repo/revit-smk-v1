@@ -57,6 +57,62 @@
     --ring: 0 0% 75%;
   }
 
+  /* Accent Color Themes (surfaces stay pure white in light / pure matte-black in dark) */
+  :root[data-accent="ios-blue"] {
+    --primary: 211 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 211 100% 50%;
+  }
+  .dark[data-accent="ios-blue"] {
+    --primary: 210 100% 52%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 210 100% 52%;
+  }
+
+  :root[data-accent="emerald"] {
+    --primary: 160 84% 31%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 160 84% 31%;
+  }
+  .dark[data-accent="emerald"] {
+    --primary: 160 84% 42%;
+    --primary-foreground: 0 0% 7%;
+    --ring: 160 84% 42%;
+  }
+
+  :root[data-accent="violet"] {
+    --primary: 262 83% 56%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 262 83% 56%;
+  }
+  .dark[data-accent="violet"] {
+    --primary: 258 90% 66%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 258 90% 66%;
+  }
+
+  :root[data-accent="amber"] {
+    --primary: 32 95% 44%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 32 95% 44%;
+  }
+  .dark[data-accent="amber"] {
+    --primary: 38 92% 52%;
+    --primary-foreground: 0 0% 7%;
+    --ring: 38 92% 52%;
+  }
+
+  :root[data-accent="rose"] {
+    --primary: 347 77% 50%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 347 77% 50%;
+  }
+  .dark[data-accent="rose"] {
+    --primary: 350 89% 60%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 350 89% 60%;
+  }
+
   * {
     @apply border-border;
   }
@@ -110,7 +166,7 @@
     @apply inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap;
   }
   .badge-neutral { @apply border-border bg-secondary text-secondary-foreground; }
-  .badge-primary { @apply border-foreground/20 bg-foreground/10 text-foreground; }
+  .badge-primary { @apply border-primary/30 bg-primary/10 text-primary; }
   .badge-success { @apply border-success/30 bg-success/10 text-success; }
   .badge-warning { @apply border-warning/30 bg-warning/10 text-warning; }
   .badge-destructive { @apply border-destructive/30 bg-destructive/10 text-destructive; }
