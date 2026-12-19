@@ -69,15 +69,11 @@ foreach (['success' => 'Berhasil', 'error' => 'Gagal', 'warning' => 'Perhatian',
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_url('assets/app.css') ?>">
-    <script defer src="<?= base_url('assets/app.js') ?>"></script>
+    <link rel="stylesheet" href="<?= base_url('assets/app.css') ?>?v=<?= @filemtime(FCPATH . 'assets/app.css') ?: 1 ?>">
+    <script>window.__FLASH_TOASTS__ = <?= json_encode($flashToasts, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
+    <script defer src="<?= base_url('assets/app.js') ?>?v=<?= @filemtime(FCPATH . 'assets/app.js') ?: 1 ?>"></script>
 </head>
-<body class="h-full bg-background text-foreground"
-      x-data
-      x-init="
-          const flashes = <?= esc(json_encode($flashToasts, JSON_UNESCAPED_UNICODE), 'attr') ?>;
-          flashes.forEach(f => $store.toast.add(f));
-      ">
+<body class="h-full bg-background text-foreground" x-data>
 
 <div class="min-h-full flex">
     <!-- Mobile Backdrop -->

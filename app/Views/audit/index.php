@@ -34,18 +34,9 @@
                 </thead>
                 <tbody>
                     <?php foreach ($logs as $l):
+                        $lid          = (int) $l['id'];
                         $beforePretty = $l['before'] ? json_encode(json_decode((string) $l['before'], true), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : '-';
                         $afterPretty  = $l['after'] ? json_encode(json_decode((string) $l['after'], true), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : '-';
-                        $drawerHtml   = '<div class="space-y-4 text-xs">'
-                            . '<div class="rounded-md border border-border p-3 bg-muted/20 grid grid-cols-2 gap-2">'
-                            . '<div><span class="text-muted-foreground block">Waktu</span><strong>' . esc($l['created_at']) . '</strong></div>'
-                            . '<div><span class="text-muted-foreground block">Pengguna</span><strong>' . esc($l['user_name'] ?: 'Sistem') . '</strong></div>'
-                            . '<div><span class="text-muted-foreground block">Entitas</span><strong class="font-mono">' . esc($l['entity']) . '#' . esc((string) ($l['entity_id'] ?? '-')) . '</strong></div>'
-                            . '<div><span class="text-muted-foreground block">Aksi / IP</span><strong>' . esc($l['action']) . ' · ' . esc($l['ip'] ?: '-') . '</strong></div>'
-                            . '</div>'
-                            . '<div><p class="font-semibold text-destructive mb-1">Before (Sebelum Perubahan)</p><pre class="rounded-md border border-border bg-muted/30 p-3 overflow-x-auto text-[11px] font-mono">' . esc((string) $beforePretty) . '</pre></div>'
-                            . '<div><p class="font-semibold text-success mb-1">After (Sesudah Perubahan)</p><pre class="rounded-md border border-border bg-muted/30 p-3 overflow-x-auto text-[11px] font-mono">' . esc((string) $afterPretty) . '</pre></div>'
-                            . '</div>';
                     ?>
                         <tr>
                             <td class="text-xs tabular-nums whitespace-nowrap"><?= esc($l['created_at']) ?></td>
@@ -55,8 +46,26 @@
                             <td class="text-xs text-muted-foreground tabular-nums"><?= esc($l['ip'] ?: '-') ?></td>
                             <td>
                                 <button type="button"
-                                        @click="$store.detailDrawer.openHtml('Detail Audit Log', '<?= esc($l['entity'] . '#' . ($l['entity_id'] ?? '-') . ' · ' . $l['action'], 'js') ?>', <?= esc(json_encode($drawerHtml, JSON_UNESCAPED_UNICODE), 'attr') ?>)"
+                                        @click="$store.detailDrawer.openTemplate('Detail Audit Log', '<?= esc($l['entity'] . '#' . ($l['entity_id'] ?? '-') . ' · ' . $l['action'], 'js') ?>', 'audit-tpl-<?= $lid ?>')"
                                         class="btn btn-outline btn-sm h-7 text-xs"><?= lucide('eye', 13) ?> Detail</button>
+                                <template id="audit-tpl-<?= $lid ?>">
+                                    <div class="space-y-4 text-xs">
+                                        <div class="rounded-md border border-border p-3 bg-muted/20 grid grid-cols-2 gap-2">
+                                            <div><span class="text-muted-foreground block">Waktu</span><strong><?= esc($l['created_at']) ?></strong></div>
+                                            <div><span class="text-muted-foreground block">Pengguna</span><strong><?= esc($l['user_name'] ?: 'Sistem') ?></strong></div>
+                                            <div><span class="text-muted-foreground block">Entitas</span><strong class="font-mono"><?= esc($l['entity']) ?>#<?= esc((string) ($l['entity_id'] ?? '-')) ?></strong></div>
+                                            <div><span class="text-muted-foreground block">Aksi / IP</span><strong><?= esc($l['action']) ?> · <?= esc($l['ip'] ?: '-') ?></strong></div>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-destructive mb-1">Before (Sebelum Perubahan)</p>
+                                            <pre class="rounded-md border border-border bg-muted/30 p-3 overflow-x-auto text-[11px] font-mono"><?= esc((string) $beforePretty) ?></pre>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-success mb-1">After (Sesudah Perubahan)</p>
+                                            <pre class="rounded-md border border-border bg-muted/30 p-3 overflow-x-auto text-[11px] font-mono"><?= esc((string) $afterPretty) ?></pre>
+                                        </div>
+                                    </div>
+                                </template>
                             </td>
                         </tr>
                     <?php endforeach ?>

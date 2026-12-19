@@ -12,7 +12,7 @@ window.normalizeRupiah = function normalizeRupiah(input) {
   if (!s) return { raw: '', display: '' };
   s = s.replace(/Rp/gi, '').replace(/\s+/g, '');
 
-  // If input looks like standard DB decimal "2975000.00" or "2975000.50" (dot decimal, no comma)
+  // Standard DB decimal "2975000.00" or "2975000.50"
   if (!s.includes(',') && /^\d+\.\d{1,2}$/.test(s)) {
     const [intP, decP] = s.split('.');
     const intClean = intP.replace(/^0+(?=\d)/, '') || '0';
@@ -23,7 +23,7 @@ window.normalizeRupiah = function normalizeRupiah(input) {
     return { raw: `${intClean}.${decP}`, display: `${fmtInt},${decP}` };
   }
 
-  // Otherwise treat dots as thousand separators and comma as Indonesian decimal separator
+  // Indonesian input (dots = thousands, comma = decimal)
   s = s.replace(/\./g, '').replace(/[^0-9,]/g, '');
   if (!s) return { raw: '', display: '' };
   const parts = s.split(',');
@@ -42,6 +42,14 @@ window.rupiahToFloat = function rupiahToFloat(val) {
   const n = parseFloat(raw || '0');
   return isNaN(n) ? 0 : n;
 };
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 // Global Toast Store (top-right stacked, auto-dismiss 5s, pause on hover)
 Alpine.store('toast', {
@@ -121,7 +129,7 @@ Alpine.store('detailDrawer', {
       if (!res.ok) throw new Error('Gagal memuat detail.');
       this.html = await res.text();
     } catch (e) {
-      this.html = `<div class="p-4 text-xs text-destructive">Gagal memuat detail: ${e.message}</div>`;
+      this.html = `<div class="p-4 text-xs text-destructive">Gagal memuat detail: ${escapeHtml(e.message)}</div>`;
     } finally {
       this.loading = false;
     }
@@ -134,17 +142,22 @@ Alpine.store('detailDrawer', {
     this.open = true;
     document.body.style.overflow = 'hidden';
   },
+  openTemplate(title, subtitle, tplId) {
+    const el = document.getElementById(tplId);
+    if (!el) return;
+    this.openHtml(title, subtitle, el.innerHTML);
+  },
   close() {
     this.open = false;
     document.body.style.overflow = '';
   },
 });
 
-// Global Nested / Stacked Preview Modal (Level 2 — z-[70], sits cleanly above CRUD Modals & SlideOver)
+// Global Stacked Preview Modal — Level 2 (z-[70])
 Alpine.store('previewModal', {
   open: false,
   title: 'Pratinjau',
-  mode: 'html', // 'html' | 'iframe' | 'image'
+  mode: 'html',
   url: '',
   html: '',
   openIframe(title, url) {
@@ -195,7 +208,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Floating UI Tooltip & Popover
+// Floating UI Tooltip
 Alpine.data('floatingTooltip', (text = '') => ({
   open: false,
   text,
@@ -244,53 +257,209 @@ Alpine.data('dropdownMenu', () => ({
   },
 }));
 
-// Modal on Desktop / Draggable Bottom Sheet on Mobile (< 768px) — supports nested Level-2 preview modal
-Alpine.data('modalSheet', (initialOpen = false) => ({
-  open: initialOpen,
-  nestedOpen: false,
-  dragY: 0,
-  startY: 0,
-  dragging: false,
-  expanded: false,
-  show() {
-    this.open = true;
-    this.dragY = 0;
-    document.body.style.overflow = 'hidden';
-    this.$nextTick(() => {
-      const focusable = this.$refs.dialog?.querySelector('input:not([type=hidden]), select, textarea');
-      if (focusable) focusable.focus();
-    });
+// Factory for Modal Sheet (Desktop Modal / Mobile Draggable Bottom Sheet)
+function createModalSheet(initialOpen = false) {
+  return {
+    open: Boolean(initialOpen),
+    nestedOpen: false,
+    dragY: 0,
+    startY: 0,
+    dragging: false,
+    expanded: false,
+    show() {
+      this.open = true;
+      this.dragY = 0;
+      document.body.style.overflow = 'hidden';
+      this.$nextTick(() => {
+        const focusable = this.$refs.dialog?.querySelector('input:not([type=hidden]), select, textarea');
+        if (focusable) focusable.focus();
+      });
+    },
+    close() {
+      if (this.nestedOpen || Alpine.store('previewModal').open) return;
+      this.open = false;
+      this.dragY = 0;
+      this.expanded = false;
+      document.body.style.overflow = '';
+    },
+    forceClose() {
+      this.nestedOpen = false;
+      this.open = false;
+      this.dragY = 0;
+      this.expanded = false;
+      document.body.style.overflow = '';
+    },
+    onTouchStart(e) {
+      this.dragging = true;
+      this.startY = e.touches[0].clientY;
+    },
+    onTouchMove(e) {
+      if (!this.dragging) return;
+      const dy = e.touches[0].clientY - this.startY;
+      if (dy > 0) this.dragY = dy;
+      else if (dy < -40) this.expanded = true;
+    },
+    onTouchEnd() {
+      if (!this.dragging) return;
+      this.dragging = false;
+      if (this.dragY > 110) this.forceClose();
+      else this.dragY = 0;
+    },
+  };
+}
+Alpine.data('modalSheet', createModalSheet);
+
+// Dedicated BKT Expense CRUD Modal + Nested Preview (Level 1 -> Level 2)
+Alpine.data('bktExpenseModal', ({ defaultDate = '', firstCatId = '1', taxPreviewUrl = '/api/tax/preview' } = {}) => ({
+  ...createModalSheet(false),
+  txnDate: defaultDate,
+  description: '',
+  payeeId: '',
+  firstCatId: String(firstCatId),
+  taxPreviewUrl,
+  items: [{ item_name: '', qty: '1', unit: 'bh', unit_price_display: '', unit_price_raw: '0', category_id: String(firstCatId), is_asset: false, rpd_item_id: '' }],
+  taxLines: [],
+  taxError: '',
+  taxLoading: false,
+  addRow() {
+    const lastCat = this.items.length ? this.items[this.items.length - 1].category_id : this.firstCatId;
+    this.items.push({ item_name: '', qty: '1', unit: 'bh', unit_price_display: '', unit_price_raw: '0', category_id: lastCat, is_asset: false, rpd_item_id: '' });
   },
-  close() {
-    if (this.nestedOpen || Alpine.store('previewModal').open) return;
-    this.open = false;
-    this.dragY = 0;
-    this.expanded = false;
-    document.body.style.overflow = '';
+  removeRow(i) {
+    if (this.items.length > 1) {
+      this.items.splice(i, 1);
+      this.fetchTaxPreview();
+    }
   },
-  forceClose() {
-    this.nestedOpen = false;
-    this.open = false;
-    this.dragY = 0;
-    this.expanded = false;
-    document.body.style.overflow = '';
+  onPriceInput(it, e) {
+    const res = window.normalizeRupiah(e.target.value);
+    it.unit_price_display = res.display;
+    it.unit_price_raw = res.raw || '0';
+    e.target.value = res.display;
+    this.fetchTaxPreview();
   },
-  onTouchStart(e) {
-    this.dragging = true;
-    this.startY = e.touches[0].clientY;
+  onOverrideInput(l, e) {
+    const res = window.normalizeRupiah(e.target.value);
+    l.override_display = res.display;
+    l.override_amount = res.raw;
+    e.target.value = res.display;
   },
-  onTouchMove(e) {
-    if (!this.dragging) return;
-    const dy = e.touches[0].clientY - this.startY;
-    if (dy > 0) this.dragY = dy;
-    else if (dy < -40) this.expanded = true;
+  parseQty(s) {
+    const n = parseFloat(String(s || '0').replace(',', '.'));
+    return isNaN(n) ? 0 : n;
   },
-  onTouchEnd() {
-    if (!this.dragging) return;
-    this.dragging = false;
-    if (this.dragY > 110) this.forceClose();
-    else this.dragY = 0;
+  rowTotal(it) {
+    const p = parseFloat(it.unit_price_raw || '0') || 0;
+    return Math.round(this.parseQty(it.qty) * p * 100) / 100;
   },
+  get grandTotal() {
+    return Math.round(this.items.reduce((acc, it) => acc + this.rowTotal(it), 0) * 100) / 100;
+  },
+  fmtRp(v) {
+    return 'Rp ' + Number(v || 0).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  },
+  async fetchTaxPreview() {
+    const total = this.grandTotal;
+    const uniqueCats = [...new Set(this.items.map((i) => i.category_id).filter(Boolean))];
+    if (total <= 0 || uniqueCats.length !== 1 || !this.txnDate) {
+      this.taxLines = [];
+      this.taxError = '';
+      return;
+    }
+    this.taxLoading = true;
+    this.taxError = '';
+    try {
+      const qs = new URLSearchParams({
+        txn_date: this.txnDate,
+        amount: total.toFixed(2),
+        category_id: uniqueCats[0],
+        payee_id: this.payeeId || '',
+      });
+      const res = await fetch(`${this.taxPreviewUrl}?${qs.toString()}`, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+      const data = await res.json();
+      if (data.ok) {
+        this.taxLines = data.lines.map((l) => ({ ...l, override_display: '', override_amount: '', override_reason: '' }));
+      } else {
+        this.taxError = data.error || 'Gagal menghitung pratinjau pajak.';
+      }
+    } catch (e) {
+      this.taxError = 'Gagal terhubung ke layanan hitung pajak.';
+    } finally {
+      this.taxLoading = false;
+    }
+  },
+  openNestedPreview() {
+    const validItems = this.items.filter((i) => i.item_name.trim());
+    const rowsHtml = validItems.length
+      ? validItems
+          .map((it, idx) => `<tr>
+              <td class="tabular-nums">${idx + 1}</td>
+              <td>${escapeHtml(it.item_name)}</td>
+              <td class="num">${escapeHtml(it.qty)} ${escapeHtml(it.unit)}</td>
+              <td class="num">${this.fmtRp(parseFloat(it.unit_price_raw || '0'))}</td>
+              <td class="num font-medium">${this.fmtRp(this.rowTotal(it))}</td>
+            </tr>`)
+          .join('')
+      : '<tr><td colspan="5" class="text-center py-4 text-muted-foreground">Belum ada barang diisi</td></tr>';
+
+    const taxHtml = this.taxLines.length
+      ? this.taxLines
+          .map((l) => `<div class="flex justify-between py-1 border-b border-border/60">
+              <span>${escapeHtml(l.tax_code)} (${escapeHtml(l.rate)}%) — DPP ${this.fmtRp(l.base_amount)}</span>
+              <strong class="tabular-nums">${this.fmtRp(l.override_amount || l.tax_amount)}</strong>
+            </div>`)
+          .join('')
+      : '<p class="text-muted-foreground">Tidak ada potongan pajak.</p>';
+
+    const html = `
+      <div class="space-y-4 text-xs">
+        <div class="rounded-md border border-border p-3 bg-card grid grid-cols-2 gap-2">
+          <div><span class="text-muted-foreground block">Tanggal</span><strong>${escapeHtml(this.txnDate)}</strong></div>
+          <div><span class="text-muted-foreground block">Total Transaksi</span><strong class="text-base tabular-nums">${this.fmtRp(this.grandTotal)}</strong></div>
+          <div class="col-span-2"><span class="text-muted-foreground block">Uraian</span><strong>${escapeHtml(this.description || '(Belum diisi)')}</strong></div>
+        </div>
+        <div class="card overflow-hidden">
+          <div class="table-scroll max-h-60">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Barang</th><th class="text-right">Qty</th><th class="text-right">Harga</th><th class="text-right">Subtotal</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="rounded-md border border-border p-3 bg-card space-y-1">
+          <p class="font-semibold mb-1">Rincian Pajak Otomatis</p>
+          ${taxHtml}
+        </div>
+      </div>`;
+
+    Alpine.store('previewModal').openHtml('Pratinjau Belanja Tunai (Sebelum Posting)', html);
+  },
+}));
+
+// Factory for Bulk Select Table
+function createBulkTable(ids = []) {
+  return {
+    allIds: (ids || []).map(String),
+    selected: [],
+    get allSelected() {
+      return this.allIds.length > 0 && this.selected.length === this.allIds.length;
+    },
+    toggleAll() {
+      this.selected = this.allSelected ? [] : [...this.allIds];
+    },
+    toggle(id) {
+      const s = String(id);
+      this.selected = this.selected.includes(s) ? this.selected.filter((i) => i !== s) : [...this.selected, s];
+    },
+    clear() { this.selected = []; },
+  };
+}
+Alpine.data('bulkTable', createBulkTable);
+
+// Dedicated Tax Deposit Form (Bulk select + Deposit Modal)
+Alpine.data('taxDepositForm', (ids = []) => ({
+  ...createBulkTable(ids),
+  depositModal: false,
 }));
 
 // Money Input (String-only, Indonesian Rupiah mask: 1.234.567 or 1.234.567,50)
@@ -311,7 +480,7 @@ Alpine.data('moneyInput', (initialValue = '') => ({
   },
 }));
 
-// Indonesian DatePicker (Monday-first, dd/mm/yyyy display, YYYY-MM-DD hidden value)
+// Indonesian DatePicker
 Alpine.data('datePicker', ({ value = '', min = '', max = '' } = {}) => ({
   open: false,
   iso: value || '',
@@ -420,22 +589,11 @@ Alpine.data('searchableSelect', ({ options = [], selected = null, url = '', mult
   },
 }));
 
-// Bulk Select Table
-Alpine.data('bulkTable', (ids = []) => ({
-  allIds: ids.map(String),
-  selected: [],
-  get allSelected() {
-    return this.allIds.length > 0 && this.selected.length === this.allIds.length;
-  },
-  toggleAll() {
-    this.selected = this.allSelected ? [] : [...this.allIds];
-  },
-  toggle(id) {
-    const s = String(id);
-    this.selected = this.selected.includes(s) ? this.selected.filter((i) => i !== s) : [...this.selected, s];
-  },
-  clear() { this.selected = []; },
-}));
+// Hydrate server flash toasts cleanly once Alpine is ready
+document.addEventListener('alpine:initialized', () => {
+  const flashes = Array.isArray(window.__FLASH_TOASTS__) ? window.__FLASH_TOASTS__ : [];
+  flashes.forEach((f) => Alpine.store('toast').add(f));
+});
 
 window.Alpine = Alpine;
 Alpine.start();

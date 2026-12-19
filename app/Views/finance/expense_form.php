@@ -14,68 +14,7 @@ $firstCatId = (int) ($categories[0]['id'] ?? 1);
 ?>
 
 <div class="space-y-5"
-     x-data="{
-         txnDate: '<?= esc($defaultDate, 'js') ?>',
-         payeeId: '',
-         items: [{ item_name: '', qty: '1', unit: 'bh', unit_price_display: '', unit_price_raw: '0', category_id: '<?= $firstCatId ?>', is_asset: false, rpd_item_id: '' }],
-         taxLines: [],
-         taxError: '',
-         taxLoading: false,
-         addRow() {
-             const lastCat = this.items.length ? this.items[this.items.length - 1].category_id : '<?= $firstCatId ?>';
-             this.items.push({ item_name: '', qty: '1', unit: 'bh', unit_price_display: '', unit_price_raw: '0', category_id: lastCat, is_asset: false, rpd_item_id: '' });
-         },
-         removeRow(i) {
-             if (this.items.length > 1) { this.items.splice(i, 1); this.fetchTaxPreview(); }
-         },
-         onPriceInput(it, e) {
-             const res = window.normalizeRupiah(e.target.value);
-             it.unit_price_display = res.display;
-             it.unit_price_raw = res.raw || '0';
-             e.target.value = res.display;
-             this.fetchTaxPreview();
-         },
-         onOverrideInput(l, e) {
-             const res = window.normalizeRupiah(e.target.value);
-             l.override_display = res.display;
-             l.override_amount = res.raw;
-             e.target.value = res.display;
-         },
-         parseQty(s) {
-             const n = parseFloat(String(s || '0').replace(',', '.'));
-             return isNaN(n) ? 0 : n;
-         },
-         rowTotal(it) {
-             const p = parseFloat(it.unit_price_raw || '0') || 0;
-             return Math.round(this.parseQty(it.qty) * p * 100) / 100;
-         },
-         get grandTotal() {
-             return Math.round(this.items.reduce((acc, it) => acc + this.rowTotal(it), 0) * 100) / 100;
-         },
-         fmtRp(v) {
-             return 'Rp ' + Number(v || 0).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-         },
-         async fetchTaxPreview() {
-             const total = this.grandTotal;
-             const uniqueCats = [...new Set(this.items.map(i => i.category_id).filter(Boolean))];
-             if (total <= 0 || uniqueCats.length !== 1 || !this.txnDate) {
-                 this.taxLines = []; this.taxError = ''; return;
-             }
-             this.taxLoading = true;
-             this.taxError = '';
-             try {
-                 const qs = new URLSearchParams({ txn_date: this.txnDate, amount: total.toFixed(2), category_id: uniqueCats[0], payee_id: this.payeeId || '' });
-                 const res = await fetch('<?= site_url('api/tax/preview') ?>?' + qs.toString(), { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
-                 const data = await res.json();
-                 if (data.ok) this.taxLines = data.lines.map(l => ({ ...l, override_display: '', override_amount: '', override_reason: '' }));
-                 else this.taxError = data.error || 'Gagal menghitung pratinjau pajak.';
-             } catch (e) {
-                 this.taxError = 'Gagal terhubung ke layanan hitung pajak.';
-             } finally {
-                 this.taxLoading = false;
-             }
-         }
-     }">
+     x-data="bktExpenseModal({ defaultDate: '<?= esc($defaultDate, 'js') ?>', firstCatId: '<?= $firstCatId ?>', taxPreviewUrl: '<?= site_url('api/tax/preview') ?>' })">
 
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>

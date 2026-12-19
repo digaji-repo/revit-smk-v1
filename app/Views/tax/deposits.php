@@ -8,7 +8,7 @@
     </div>
 
     <!-- Pajak Belum Disetor (dengan Modal Catat Bukti Setor & NTPN) -->
-    <form action="<?= site_url('pajak/setor') ?>" method="post" class="card overflow-hidden" x-data="{ ...bulkTable(<?= esc(json_encode(array_column($unpaid, 'id')), 'attr') ?>), depositModal: false }">
+    <form action="<?= site_url('pajak/setor') ?>" method="post" class="card overflow-hidden" x-data="taxDepositForm([<?= implode(',', array_map('intval', array_column($unpaid, 'id'))) ?>])">
         <?= csrf_field() ?>
         <div class="px-4 py-3 border-b border-border flex flex-wrap items-center justify-between gap-2">
             <div>
