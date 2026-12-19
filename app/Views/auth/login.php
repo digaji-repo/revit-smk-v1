@@ -35,10 +35,30 @@
     </form>
 
     <?php if (ENVIRONMENT === 'development'): ?>
-        <div class="rounded-md border border-border bg-muted/40 p-3 text-[11px] text-muted-foreground space-y-1">
-            <p class="font-semibold text-foreground">Akun Uji Lokal (Mode Development):</p>
-            <p><code class="text-foreground">admin@contoh.test</code> · <code class="text-foreground">bendahara@contoh.test</code> · <code class="text-foreground">ketua.p2sp@contoh.test</code> · <code class="text-foreground">kepsek@contoh.test</code></p>
-            <p>Kata sandi default seed: <code class="text-foreground">Password123!</code></p>
+        <div class="border-t border-border pt-4 space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] text-muted-foreground">
+                <span class="font-semibold text-foreground">Login Cepat (Mode Development)</span>
+                <span class="badge badge-warning text-[10px] py-0">DEV ONLY</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <form action="<?= site_url('login/quick') ?>" method="post">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="quick_role" value="admin">
+                    <button type="submit" class="btn btn-outline btn-sm w-full">
+                        <?= lucide('shield-check', 14) ?> <span>Admin</span>
+                    </button>
+                </form>
+                <form action="<?= site_url('login/quick') ?>" method="post">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="quick_role" value="bendahara">
+                    <button type="submit" class="btn btn-outline btn-sm w-full">
+                        <?= lucide('wallet', 14) ?> <span>Bendahara</span>
+                    </button>
+                </form>
+            </div>
+            <p class="text-[11px] text-muted-foreground">
+                Tombol ini otomatis disembunyikan saat <code>CI_ENVIRONMENT = production</code>.
+            </p>
         </div>
     <?php endif ?>
 </div>

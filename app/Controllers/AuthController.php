@@ -41,6 +41,29 @@ class AuthController extends BaseController
         return redirect()->to('/')->with('success', 'Selamat datang, ' . $res['user']['name'] . '.');
     }
 
+    public function quickLogin(): RedirectResponse
+    {
+        if (ENVIRONMENT !== 'development') {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        $roleKey = (string) $this->request->getPost('quick_role');
+        $allowed = [
+            'admin'     => 'admin@contoh.test',
+            'bendahara' => 'bendahara@contoh.test',
+        ];
+        if (! isset($allowed[$roleKey])) {
+            return redirect()->to('/login')->with('error', 'Pilihan akun login cepat tidak valid.');
+        }
+
+        $res = (new AuthService($this->db))->attemptQuickDev($allowed[$roleKey]);
+        if (! $res['ok']) {
+            return redirect()->to('/login')->with('error', $res['error']);
+        }
+
+        return redirect()->to('/')->with('success', 'Masuk cepat berhasil sebagai ' . $res['user']['name'] . '.');
+    }
+
     public function logout(): RedirectResponse
     {
         (new AuthService($this->db))->logout();

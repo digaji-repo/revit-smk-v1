@@ -55,6 +55,8 @@ final class HttpRoutesSmokeTest extends CIUnitTestCase
         $login = $this->get('/login');
         $login->assertOK();
         $login->assertSee('SIM Revitalisasi Sekolah');
+        // Di luar mode development (mis. testing/production), tombol Login Cepat wajib tersembunyi
+        $login->assertDontSee('Login Cepat (Mode Development)');
     }
 
     public function testRbacBlocksUnauthorizedRoles(): void
