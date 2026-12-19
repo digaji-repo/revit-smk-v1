@@ -1,0 +1,1641 @@
+{
+ "cash_in": [
+  {
+   "row": 11,
+   "date": "2026-11-25",
+   "doc_no": "CA.1",
+   "amount": 200000000.0,
+   "description": "Pengambilan tunai dari bank (1)"
+  },
+  {
+   "row": 83,
+   "date": "2026-12-01",
+   "doc_no": "CA.2",
+   "amount": 300000000.0,
+   "description": "Pengambilan tunai dari bank (2)"
+  },
+  {
+   "row": 129,
+   "date": "2026-12-07",
+   "doc_no": "CA.3",
+   "amount": 50000000.0,
+   "description": "Pengambilan tunai dari bank (3)"
+  },
+  {
+   "row": 159,
+   "date": "2026-12-09",
+   "doc_no": "CA.4",
+   "amount": 50000000.0,
+   "description": "Pengambilan tunai dari bank (4)"
+  },
+  {
+   "row": 176,
+   "date": "2026-12-11",
+   "doc_no": "CA.5",
+   "amount": 50000000.0,
+   "description": "Pengambilan tunai dari bank (5)"
+  },
+  {
+   "row": 203,
+   "date": "2026-12-14",
+   "doc_no": "CA.6",
+   "amount": 50000000.0,
+   "description": "Pengambilan tunai dari bank (6)"
+  },
+  {
+   "row": 205,
+   "date": "2026-12-16",
+   "doc_no": "CA.7",
+   "amount": 50000000.0,
+   "description": "Pengambilan tunai dari bank (7)"
+  },
+  {
+   "row": 212,
+   "date": "2026-12-17",
+   "doc_no": "CA.8",
+   "amount": 50000000.0,
+   "description": "Pengambilan tunai dari bank (8)"
+  },
+  {
+   "row": 218,
+   "date": "2026-12-18",
+   "doc_no": "CA.9",
+   "amount": 27439200.0,
+   "description": "Pengambilan tunai dari bank (9)"
+  }
+ ],
+ "expenses": [
+  {
+   "row": 12,
+   "date": "2026-11-25",
+   "doc_no": "1/BK/2026",
+   "description": "Pembayaran Biaya Konsumsi Rapat Koordinasi (1) dari Kejora Snack",
+   "amount": 500000.0,
+   "items": [
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Makan siang",
+     "unit_price": 35000.0,
+     "line_total": 350000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Snack",
+     "unit_price": 10000.0,
+     "line_total": 100000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "botol",
+     "name": "Air mineral",
+     "unit_price": 5000.0,
+     "line_total": 50000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 16,
+   "date": "2026-11-25",
+   "doc_no": "2/BK/2026",
+   "description": "Transport Trip Pengambilan Tunai dari bank (1)",
+   "amount": 200000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "ls",
+     "name": "Transport Trip Pengambilan Tunai dari bank (1)",
+     "unit_price": 200000.0,
+     "line_total": 200000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 17,
+   "date": "2026-11-25",
+   "doc_no": "3/BK/2026",
+   "description": "Pembayaran Biaya Perencanaan sebesar 70%",
+   "amount": 20739000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "ls",
+     "name": "Pembayaran Biaya Perencanaan sebesar 70%",
+     "unit_price": 20739000.0,
+     "line_total": 20739000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 18,
+   "date": "2026-11-25",
+   "doc_no": "4/BK/2026",
+   "description": "Pembayaran Biaya Pengawasansebesar 70%",
+   "amount": 18736000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "ls",
+     "name": "Pembayaran Biaya Pengawasansebesar 70%",
+     "unit_price": 18736000.0,
+     "line_total": 18736000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 19,
+   "date": "2026-11-25",
+   "doc_no": "5/BK/2026",
+   "description": "Pembayaran ATK dari Toko Bendan",
+   "amount": 1235000.0,
+   "items": [
+    {
+     "qty": 16.0,
+     "unit": "rim",
+     "name": "Kertas HVS A4 75gr",
+     "unit_price": 60000.0,
+     "line_total": 960000.0,
+     "category": "d"
+    },
+    {
+     "qty": 3.0,
+     "unit": "pack",
+     "name": "Bolpoint",
+     "unit_price": 50000.0,
+     "line_total": 150000.0,
+     "category": "d"
+    },
+    {
+     "qty": 2.0,
+     "unit": "pack",
+     "name": "Map kertas",
+     "unit_price": 50000.0,
+     "line_total": 100000.0,
+     "category": "d"
+    },
+    {
+     "qty": 2.0,
+     "unit": "pad",
+     "name": "Sticky note",
+     "unit_price": 12500.0,
+     "line_total": 25000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 24,
+   "date": "2026-11-25",
+   "doc_no": "6/BK/2026",
+   "description": "Pembayaran Tinta Printer dari Multinet Compindo",
+   "amount": 1200000.0,
+   "items": [
+    {
+     "qty": 8.0,
+     "unit": "botol",
+     "name": "Tinta Printer",
+     "unit_price": 150000.0,
+     "line_total": 1200000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 26,
+   "date": "2026-11-25",
+   "doc_no": "7/BK/2026",
+   "description": "Pembayaran Biaya Konsumsi Rapat Koordinasi (2) dari Kejora Snack",
+   "amount": 500000.0,
+   "items": [
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Makan siang",
+     "unit_price": 35000.0,
+     "line_total": 350000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Snack",
+     "unit_price": 10000.0,
+     "line_total": 100000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "botol",
+     "name": "Air mineral",
+     "unit_price": 5000.0,
+     "line_total": 50000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 30,
+   "date": "2026-11-25",
+   "doc_no": "8/BK/2026",
+   "description": "Biaya Banner Printing Papan Nama Program + Papan Informasi dari Toko ADV",
+   "amount": 75000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "unit",
+     "name": "MMT Papan Nama Program + Papan Informasi",
+     "unit_price": 75000.0,
+     "line_total": 75000.0,
+     "category": "a"
+    }
+   ]
+  },
+  {
+   "row": 32,
+   "date": "2026-11-25",
+   "doc_no": "9/BK/2026",
+   "description": "Pembayaran Material dari toko Tb. Sejahtera",
+   "amount": 73444000.0,
+   "items": [
+    {
+     "qty": 737.0,
+     "unit": "m2",
+     "name": "Paving Block Natural 6 cm",
+     "unit_price": 88000.0,
+     "line_total": 64856000.0,
+     "category": "b"
+    },
+    {
+     "qty": 226.0,
+     "unit": "m'",
+     "name": "Kanstin Uk 10x20x40 Beton",
+     "unit_price": 38000.0,
+     "line_total": 8588000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 35,
+   "date": "2026-11-25",
+   "doc_no": "10/BK/2026",
+   "description": "Pembayaran Material dari toko UD. Lambang Jaya",
+   "amount": 100000.0,
+   "items": [
+    {
+     "qty": 2.0,
+     "unit": "btg",
+     "name": "Kayu usuk 5x7x2",
+     "unit_price": 50000.0,
+     "line_total": 100000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 37,
+   "date": "2026-11-25",
+   "doc_no": "11/BK/2026",
+   "description": "Pembayaran Material dari toko Rajawali",
+   "amount": 25000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "btg",
+     "name": "Bambu",
+     "unit_price": 25000.0,
+     "line_total": 25000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 39,
+   "date": "2026-11-25",
+   "doc_no": "12/BK/2026",
+   "description": "Pembayaran Material dari Tb. Putra Mas Jaya",
+   "amount": 20667500.0,
+   "items": [
+    {
+     "qty": 28.25,
+     "unit": "m3",
+     "name": "Tanah Urug",
+     "unit_price": 110000.0,
+     "line_total": 3107500.0,
+     "category": "b"
+    },
+    {
+     "qty": 6350.0,
+     "unit": "bh",
+     "name": "Bata Merah",
+     "unit_price": 1200.0,
+     "line_total": 7620000.0,
+     "category": "b"
+    },
+    {
+     "qty": 71.0,
+     "unit": "m3",
+     "name": "Sirtu",
+     "unit_price": 140000.0,
+     "line_total": 9940000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 43,
+   "date": "2026-11-25",
+   "doc_no": "13/BK/2026",
+   "description": "Pembayaran Material dari Tb. Murah Jaya",
+   "amount": 1851000.0,
+   "items": [
+    {
+     "qty": 17.0,
+     "unit": "sak",
+     "name": "Semen (50 kg)",
+     "unit_price": 80000.0,
+     "line_total": 1360000.0,
+     "category": "b"
+    },
+    {
+     "qty": 5.0,
+     "unit": "kg",
+     "name": "Besi Strip Plat",
+     "unit_price": 19000.0,
+     "line_total": 95000.0,
+     "category": "b"
+    },
+    {
+     "qty": 16.5,
+     "unit": "kg",
+     "name": "Paku Biasa 2\"-3\"",
+     "unit_price": 24000.0,
+     "line_total": 396000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 47,
+   "date": "2026-11-25",
+   "doc_no": "14/BK/2026",
+   "description": "Pembayaran Material dari toko CV Sidomakmur",
+   "amount": 5375000.0,
+   "items": [
+    {
+     "qty": 18.5,
+     "unit": "m3",
+     "name": "Pasir Ladu",
+     "unit_price": 200000.0,
+     "line_total": 3700000.0,
+     "category": "b"
+    },
+    {
+     "qty": 1.0,
+     "unit": "m3",
+     "name": "Pasir Muntilan",
+     "unit_price": 475000.0,
+     "line_total": 475000.0,
+     "category": "b"
+    },
+    {
+     "qty": 4.0,
+     "unit": "m3",
+     "name": "Pasir weleri",
+     "unit_price": 300000.0,
+     "line_total": 1200000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 51,
+   "date": "2026-11-25",
+   "doc_no": "15/BK/2026",
+   "description": "Pembayaran Material dari Terang Baru",
+   "amount": 10150000.0,
+   "items": [
+    {
+     "qty": 5.0,
+     "unit": "pail",
+     "name": "Cat dinding interior",
+     "unit_price": 1250000.0,
+     "line_total": 6250000.0,
+     "category": "b"
+    },
+    {
+     "qty": 2.0,
+     "unit": "pail",
+     "name": "Cat dinding eksterior",
+     "unit_price": 1950000.0,
+     "line_total": 3900000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 54,
+   "date": "2026-11-25",
+   "doc_no": "16/BK/2026",
+   "description": "Pembayaran Upah Tenaga Kerja Minggu 1",
+   "amount": 45200000.0,
+   "items": [
+    {
+     "qty": 204.0,
+     "unit": "HOK",
+     "name": "Pekerja",
+     "unit_price": 140000.0,
+     "line_total": 28560000.0,
+     "category": "a"
+    },
+    {
+     "qty": 104.0,
+     "unit": "HOK",
+     "name": "Tukang",
+     "unit_price": 160000.0,
+     "line_total": 16640000.0,
+     "category": "a"
+    }
+   ]
+  },
+  {
+   "row": 84,
+   "date": "2026-12-01",
+   "doc_no": "17/BK/2026",
+   "description": "Transport Trip Pengambilan Tunai dari bank (2)",
+   "amount": 200000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "ls",
+     "name": "Transport Trip Pengambilan Tunai dari bank (2)",
+     "unit_price": 200000.0,
+     "line_total": 200000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 85,
+   "date": "2026-12-01",
+   "doc_no": "18/BK/2026",
+   "description": "Biaya Konsumsi Rapat Koordinasi (3) dari Kejora Snack",
+   "amount": 500000.0,
+   "items": [
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Makan siang",
+     "unit_price": 35000.0,
+     "line_total": 350000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Snack",
+     "unit_price": 10000.0,
+     "line_total": 100000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "botol",
+     "name": "Air mineral",
+     "unit_price": 5000.0,
+     "line_total": 50000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 89,
+   "date": "2026-12-01",
+   "doc_no": "19/BK/2026",
+   "description": "Pembayaran Material dari Tb. Putra Mas Jaya",
+   "amount": 13047500.0,
+   "items": [
+    {
+     "qty": 28.25,
+     "unit": "m3",
+     "name": "Tanah Urug",
+     "unit_price": 110000.0,
+     "line_total": 3107500.0,
+     "category": "b"
+    },
+    {
+     "qty": 71.0,
+     "unit": "m3",
+     "name": "Sirtu",
+     "unit_price": 140000.0,
+     "line_total": 9940000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 92,
+   "date": "2026-12-01",
+   "doc_no": "20/BK/2026",
+   "description": "Pembayaran Material dari Tb. Murah Jaya",
+   "amount": 11486000.0,
+   "items": [
+    {
+     "qty": 60.0,
+     "unit": "sak",
+     "name": "Semen (50 kg)",
+     "unit_price": 80000.0,
+     "line_total": 4800000.0,
+     "category": "b"
+    },
+    {
+     "qty": 22.0,
+     "unit": "kg",
+     "name": "Besi Strip Plat",
+     "unit_price": 19000.0,
+     "line_total": 418000.0,
+     "category": "b"
+    },
+    {
+     "qty": 62.0,
+     "unit": "kg",
+     "name": "Kawat bendrat",
+     "unit_price": 24000.0,
+     "line_total": 1488000.0,
+     "category": "b"
+    },
+    {
+     "qty": 30.0,
+     "unit": "liter",
+     "name": "Minyak Bekisting",
+     "unit_price": 22000.0,
+     "line_total": 660000.0,
+     "category": "b"
+    },
+    {
+     "qty": 65.0,
+     "unit": "kg",
+     "name": "Paku Biasa 2\"-3\"",
+     "unit_price": 24000.0,
+     "line_total": 1560000.0,
+     "category": "b"
+    },
+    {
+     "qty": 20.0,
+     "unit": "lbr",
+     "name": "Multipleks 9mm 120 x 240",
+     "unit_price": 128000.0,
+     "line_total": 2560000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 99,
+   "date": "2026-12-01",
+   "doc_no": "21/BK/2026",
+   "description": "Pembayaran Material dari toko CV Sidomakmur",
+   "amount": 5300000.0,
+   "items": [
+    {
+     "qty": 11.0,
+     "unit": "m3",
+     "name": "Pasir Ladu",
+     "unit_price": 200000.0,
+     "line_total": 2200000.0,
+     "category": "b"
+    },
+    {
+     "qty": 4.0,
+     "unit": "m3",
+     "name": "Pasir Muntilan",
+     "unit_price": 475000.0,
+     "line_total": 1900000.0,
+     "category": "b"
+    },
+    {
+     "qty": 4.0,
+     "unit": "m3",
+     "name": "Pasir weleri",
+     "unit_price": 300000.0,
+     "line_total": 1200000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 103,
+   "date": "2026-12-01",
+   "doc_no": "22/BK/2026",
+   "description": "Pembayaran Material dari UD. Lambang Jaya",
+   "amount": 25500000.0,
+   "items": [
+    {
+     "qty": 2.0,
+     "unit": "m3",
+     "name": "Kayu 8x12x4",
+     "unit_price": 8500000.0,
+     "line_total": 17000000.0,
+     "category": "b"
+    },
+    {
+     "qty": 1.0,
+     "unit": "m3",
+     "name": "Kayu Usuk 5x7x4",
+     "unit_price": 8500000.0,
+     "line_total": 8500000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 106,
+   "date": "2026-12-01",
+   "doc_no": "23/BK/2026",
+   "description": "Pembayaran Material dari Terang Baru",
+   "amount": 43700000.0,
+   "items": [
+    {
+     "qty": 10.0,
+     "unit": "pail",
+     "name": "Cat dinding interior",
+     "unit_price": 1250000.0,
+     "line_total": 12500000.0,
+     "category": "b"
+    },
+    {
+     "qty": 16.0,
+     "unit": "pail",
+     "name": "Cat dinding eksterior",
+     "unit_price": 1950000.0,
+     "line_total": 31200000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 109,
+   "date": "2026-12-01",
+   "doc_no": "24/BK/2026",
+   "description": "Pembayaran Material dari UD. Logam Jaya",
+   "amount": 34385000.0,
+   "items": [
+    {
+     "qty": 430.0,
+     "unit": "kg",
+     "name": "Besi polos",
+     "unit_price": 14000.0,
+     "line_total": 6020000.0,
+     "category": "b"
+    },
+    {
+     "qty": 1830.0,
+     "unit": "kg",
+     "name": "Besi ulir",
+     "unit_price": 15500.0,
+     "line_total": 28365000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 112,
+   "date": "2026-12-01",
+   "doc_no": "25/BK/2026",
+   "description": "Pembayaran Material dari toko Rajawali",
+   "amount": 2500000.0,
+   "items": [
+    {
+     "qty": 100.0,
+     "unit": "btg",
+     "name": "Bambu",
+     "unit_price": 25000.0,
+     "line_total": 2500000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 114,
+   "date": "2026-12-01",
+   "doc_no": "26/BK/2026",
+   "description": "Pembayaran Meubeleur dari Pendowo Mebel",
+   "amount": 50400000.0,
+   "items": [
+    {
+     "qty": 42.0,
+     "unit": "set",
+     "name": "Meja dan Kursi siswa",
+     "unit_price": 1200000.0,
+     "line_total": 50400000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 116,
+   "date": "2026-12-02",
+   "doc_no": "27/BK/2026",
+   "description": "Pembayaran Material dari Tb. Putra Mas Jaya",
+   "amount": 8880000.0,
+   "items": [
+    {
+     "qty": 6350.0,
+     "unit": "bh",
+     "name": "Bata Merah",
+     "unit_price": 1200.0,
+     "line_total": 7620000.0,
+     "category": "b"
+    },
+    {
+     "qty": 4.5,
+     "unit": "m3",
+     "name": "Kerikil",
+     "unit_price": 280000.0,
+     "line_total": 1260000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 119,
+   "date": "2026-12-02",
+   "doc_no": "28/BK/2026",
+   "description": "Pembayaran Material dari UD. Lambang Jaya",
+   "amount": 17000000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "m3",
+     "name": "Kayu 8x15x4",
+     "unit_price": 8500000.0,
+     "line_total": 8500000.0,
+     "category": "b"
+    },
+    {
+     "qty": 1.0,
+     "unit": "m3",
+     "name": "Kayu 2x3x4",
+     "unit_price": 8500000.0,
+     "line_total": 8500000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 122,
+   "date": "2026-12-02",
+   "doc_no": "29/BK/2026",
+   "description": "Biaya Upah Tenaga Kerja Minggu 2",
+   "amount": 56800000.0,
+   "items": [
+    {
+     "qty": 200.0,
+     "unit": "HOK",
+     "name": "Pekerja",
+     "unit_price": 140000.0,
+     "line_total": 28000000.0,
+     "category": "a"
+    },
+    {
+     "qty": 180.0,
+     "unit": "HOK",
+     "name": "Tukang",
+     "unit_price": 160000.0,
+     "line_total": 28800000.0,
+     "category": "a"
+    }
+   ]
+  },
+  {
+   "row": 125,
+   "date": "2026-12-02",
+   "doc_no": "30/BK/2026",
+   "description": "Biaya Konsumsi Rapat Koordinasi (4) dari Kejora Snack",
+   "amount": 500000.0,
+   "items": [
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Makan siang",
+     "unit_price": 35000.0,
+     "line_total": 350000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Snack",
+     "unit_price": 10000.0,
+     "line_total": 100000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "botol",
+     "name": "Air mineral",
+     "unit_price": 5000.0,
+     "line_total": 50000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 130,
+   "date": "2026-12-07",
+   "doc_no": "31/BK/2026",
+   "description": "Transport Trip Pengambilan Tunai dari bank (3)",
+   "amount": 200000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "ls",
+     "name": "Transport Trip Pengambilan Tunai dari bank (3)",
+     "unit_price": 200000.0,
+     "line_total": 200000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 131,
+   "date": "2026-12-07",
+   "doc_no": "32/BK/2026",
+   "description": "Biaya Konsumsi Rapat Koordinasi (5) dari Kejora Snack",
+   "amount": 500000.0,
+   "items": [
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Makan siang",
+     "unit_price": 35000.0,
+     "line_total": 350000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Snack",
+     "unit_price": 10000.0,
+     "line_total": 100000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "botol",
+     "name": "Air mineral",
+     "unit_price": 5000.0,
+     "line_total": 50000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 135,
+   "date": "2026-12-07",
+   "doc_no": "33/BK/2026",
+   "description": "Pembayaran Material dari toko CV Sidomakmur",
+   "amount": 15050000.0,
+   "items": [
+    {
+     "qty": 36.5,
+     "unit": "m3",
+     "name": "Pasir Ladu",
+     "unit_price": 200000.0,
+     "line_total": 7300000.0,
+     "category": "b"
+    },
+    {
+     "qty": 10.0,
+     "unit": "m3",
+     "name": "Pasir Muntilan",
+     "unit_price": 475000.0,
+     "line_total": 4750000.0,
+     "category": "b"
+    },
+    {
+     "qty": 10.0,
+     "unit": "m3",
+     "name": "Pasir weleri",
+     "unit_price": 300000.0,
+     "line_total": 3000000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 139,
+   "date": "2026-12-07",
+   "doc_no": "34/BK/2026",
+   "description": "Pembayaran Material dari toko Rajawali",
+   "amount": 300000.0,
+   "items": [
+    {
+     "qty": 12.0,
+     "unit": "btg",
+     "name": "Bambu",
+     "unit_price": 25000.0,
+     "line_total": 300000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 141,
+   "date": "2026-12-08",
+   "doc_no": "35/BK/2026",
+   "description": "Pembayaran APD dari Tb. Murah Jaya",
+   "amount": 4515000.0,
+   "items": [
+    {
+     "qty": 25.0,
+     "unit": "bh",
+     "name": "Helm Proyek",
+     "unit_price": 35000.0,
+     "line_total": 875000.0,
+     "category": "b"
+    },
+    {
+     "qty": 25.0,
+     "unit": "bh",
+     "name": "Rompi Proyek",
+     "unit_price": 25000.0,
+     "line_total": 625000.0,
+     "category": "b"
+    },
+    {
+     "qty": 25.0,
+     "unit": "psg",
+     "name": "Sepatu Boat",
+     "unit_price": 75000.0,
+     "line_total": 1875000.0,
+     "category": "b"
+    },
+    {
+     "qty": 2.0,
+     "unit": "bh",
+     "name": "Polis Line",
+     "unit_price": 135000.0,
+     "line_total": 270000.0,
+     "category": "b"
+    },
+    {
+     "qty": 10.0,
+     "unit": "bh",
+     "name": "Ember",
+     "unit_price": 15000.0,
+     "line_total": 150000.0,
+     "category": "b"
+    },
+    {
+     "qty": 1.0,
+     "unit": "unit",
+     "name": "Artco",
+     "unit_price": 650000.0,
+     "line_total": 650000.0,
+     "category": "b"
+    },
+    {
+     "qty": 2.0,
+     "unit": "bh",
+     "name": "Sekop",
+     "unit_price": 35000.0,
+     "line_total": 70000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 149,
+   "date": "2026-12-08",
+   "doc_no": "36/BK/2026",
+   "description": "Pembayaran APD dari Tb. Medika Store",
+   "amount": 211000.0,
+   "items": [
+    {
+     "qty": 2.0,
+     "unit": "unit",
+     "name": "Kotak P3k",
+     "unit_price": 43000.0,
+     "line_total": 86000.0,
+     "category": "b"
+    },
+    {
+     "qty": 25.0,
+     "unit": "psg",
+     "name": "Sarung Tangan",
+     "unit_price": 5000.0,
+     "line_total": 125000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 152,
+   "date": "2026-12-09",
+   "doc_no": "37/BK/2026",
+   "description": "Biaya Konsumsi Rapat Koordinasi (6) dari Kejora Snack",
+   "amount": 500000.0,
+   "items": [
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Makan siang",
+     "unit_price": 35000.0,
+     "line_total": 350000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Snack",
+     "unit_price": 10000.0,
+     "line_total": 100000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "botol",
+     "name": "Air mineral",
+     "unit_price": 5000.0,
+     "line_total": 50000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 156,
+   "date": "2026-12-09",
+   "doc_no": "38/BK/2026",
+   "description": "Biaya Upah Tenaga Kerja Minggu 3",
+   "amount": 54300000.0,
+   "items": [
+    {
+     "qty": 245.0,
+     "unit": "HOK",
+     "name": "Pekerja",
+     "unit_price": 140000.0,
+     "line_total": 34300000.0,
+     "category": "a"
+    },
+    {
+     "qty": 125.0,
+     "unit": "HOK",
+     "name": "Tukang",
+     "unit_price": 160000.0,
+     "line_total": 20000000.0,
+     "category": "a"
+    }
+   ]
+  },
+  {
+   "row": 160,
+   "date": "2026-12-09",
+   "doc_no": "39/BK/2026",
+   "description": "Transport Trip Pengambilan Tunai dari bank (4)",
+   "amount": 200000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "ls",
+     "name": "Transport Trip Pengambilan Tunai dari bank (4)",
+     "unit_price": 200000.0,
+     "line_total": 200000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 161,
+   "date": "2026-12-09",
+   "doc_no": "40/BK/2026",
+   "description": "Pembayaran Material dari Tb. Murah Jaya",
+   "amount": 13053000.0,
+   "items": [
+    {
+     "qty": 150.0,
+     "unit": "sak",
+     "name": "Semen (50 kg)",
+     "unit_price": 80000.0,
+     "line_total": 12000000.0,
+     "category": "b"
+    },
+    {
+     "qty": 3.5,
+     "unit": "liter",
+     "name": "Minyak Bekisting",
+     "unit_price": 22000.0,
+     "line_total": 77000.0,
+     "category": "b"
+    },
+    {
+     "qty": 30.0,
+     "unit": "kg",
+     "name": "Paku Biasa 2\"-3\"",
+     "unit_price": 24000.0,
+     "line_total": 720000.0,
+     "category": "b"
+    },
+    {
+     "qty": 2.0,
+     "unit": "lbr",
+     "name": "Multipleks 9mm 120 x 240",
+     "unit_price": 128000.0,
+     "line_total": 256000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 166,
+   "date": "2026-12-09",
+   "doc_no": "41/BK/2026",
+   "description": "Pembayaran Material dari Tb. Putra Mas Jaya",
+   "amount": 9435000.0,
+   "items": [
+    {
+     "qty": 56.5,
+     "unit": "m3",
+     "name": "Tanah Urug",
+     "unit_price": 110000.0,
+     "line_total": 6215000.0,
+     "category": "b"
+    },
+    {
+     "qty": 11.5,
+     "unit": "m3",
+     "name": "Kerikil",
+     "unit_price": 280000.0,
+     "line_total": 3220000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 169,
+   "date": "2026-12-09",
+   "doc_no": "42/BK/2026",
+   "description": "Pembayaran Material dari UD. Lambang Jaya",
+   "amount": 15820000.0,
+   "items": [
+    {
+     "qty": 1.75,
+     "unit": "m3",
+     "name": "Kayu 2x3x4",
+     "unit_price": 8500000.0,
+     "line_total": 14875000.0,
+     "category": "b"
+    },
+    {
+     "qty": 7.0,
+     "unit": "btg",
+     "name": "Kayu Usuk 5x7x4",
+     "unit_price": 135000.0,
+     "line_total": 945000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 172,
+   "date": "2026-12-09",
+   "doc_no": "43/BK/2026",
+   "description": "Pembayaran tanaman dari Sanggar Bunga Agus Nursery",
+   "amount": 8312500.0,
+   "items": [
+    {
+     "qty": 35.0,
+     "unit": "m2",
+     "name": "Rumput jepang",
+     "unit_price": 130000.0,
+     "line_total": 4550000.0,
+     "category": "b"
+    },
+    {
+     "qty": 30.0,
+     "unit": "bh",
+     "name": "Kuncir merah",
+     "unit_price": 20000.0,
+     "line_total": 600000.0,
+     "category": "b"
+    },
+    {
+     "qty": 5.5,
+     "unit": "m3",
+     "name": "Tanah ladu",
+     "unit_price": 575000.0,
+     "line_total": 3162500.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 177,
+   "date": "2026-12-11",
+   "doc_no": "44/BK/2026",
+   "description": "Transport Trip Pengambilan Tunai dari bank (5)",
+   "amount": 200000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "ls",
+     "name": "Transport Trip Pengambilan Tunai dari bank (5)",
+     "unit_price": 200000.0,
+     "line_total": 200000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 178,
+   "date": "2026-12-11",
+   "doc_no": "45/BK/2026",
+   "description": "Biaya Konsumsi Rapat Koordinasi (7) dari Kejora Snack",
+   "amount": 500000.0,
+   "items": [
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Makan siang",
+     "unit_price": 35000.0,
+     "line_total": 350000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Snack",
+     "unit_price": 10000.0,
+     "line_total": 100000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "botol",
+     "name": "Air mineral",
+     "unit_price": 5000.0,
+     "line_total": 50000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 182,
+   "date": "2026-12-11",
+   "doc_no": "46/BK/2026",
+   "description": "Pembayaran Sewa alat dari Mahanta Rental Teknik",
+   "amount": 11925000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "unit/bulan",
+     "name": "Molen selama 1,5 bulan",
+     "unit_price": 2500000.0,
+     "line_total": 3750000.0,
+     "category": "c"
+    },
+    {
+     "qty": 30.0,
+     "unit": "set/bulan",
+     "name": "Scafolding selama 1,5 bulan",
+     "unit_price": 75000.0,
+     "line_total": 3375000.0,
+     "category": "c"
+    },
+    {
+     "qty": 4.0,
+     "unit": "unit/bulan",
+     "name": "Arco selama 1,5 bulan",
+     "unit_price": 200000.0,
+     "line_total": 1200000.0,
+     "category": "c"
+    },
+    {
+     "qty": 1.0,
+     "unit": "unit/hari",
+     "name": "Stamper selama 12 hari",
+     "unit_price": 300000.0,
+     "line_total": 3600000.0,
+     "category": "c"
+    }
+   ]
+  },
+  {
+   "row": 187,
+   "date": "2026-12-11",
+   "doc_no": "47/BK/2026",
+   "description": "Pembelian Material dari toko CV Sidomakmur",
+   "amount": 6031250.0,
+   "items": [
+    {
+     "qty": 2.75,
+     "unit": "m3",
+     "name": "Pasir Muntilan",
+     "unit_price": 475000.0,
+     "line_total": 1306250.0,
+     "category": "b"
+    },
+    {
+     "qty": 15.75,
+     "unit": "m3",
+     "name": "Pasir weleri",
+     "unit_price": 300000.0,
+     "line_total": 4725000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 190,
+   "date": "2026-12-11",
+   "doc_no": "48/BK/2026",
+   "description": "Pembelian Material dari UD. Lambang Jaya",
+   "amount": 12750000.0,
+   "items": [
+    {
+     "qty": 1.5,
+     "unit": "m3",
+     "name": "Kayu 2x3x4",
+     "unit_price": 8500000.0,
+     "line_total": 12750000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 192,
+   "date": "2026-12-11",
+   "doc_no": "49/BK/2026",
+   "description": "Pembelian Material dari Tb. Murah Jaya",
+   "amount": 16320000.0,
+   "items": [
+    {
+     "qty": 177.0,
+     "unit": "sak",
+     "name": "Semen (50 kg)",
+     "unit_price": 80000.0,
+     "line_total": 14160000.0,
+     "category": "b"
+    },
+    {
+     "qty": 90.0,
+     "unit": "kg",
+     "name": "Paku Biasa 2\"-3\"",
+     "unit_price": 24000.0,
+     "line_total": 2160000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 195,
+   "date": "2026-12-11",
+   "doc_no": "50/BK/2026",
+   "description": "Pembayaran Material dari Tb. Putra Mas Jaya",
+   "amount": 980000.0,
+   "items": [
+    {
+     "qty": 3.5,
+     "unit": "m3",
+     "name": "Kerikil",
+     "unit_price": 280000.0,
+     "line_total": 980000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 197,
+   "date": "2026-12-11",
+   "doc_no": "51/BK/2026",
+   "description": "Pembayaran Material dari Terang Baru",
+   "amount": 7500000.0,
+   "items": [
+    {
+     "qty": 100.0,
+     "unit": "dus",
+     "name": "Keramik 40 x 40 cm polos",
+     "unit_price": 75000.0,
+     "line_total": 7500000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 199,
+   "date": "2026-12-14",
+   "doc_no": "52/BK/2026",
+   "description": "Biaya Konsumsi Rapat Koordinasi (8) dari Kejora Snack",
+   "amount": 500000.0,
+   "items": [
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Makan siang",
+     "unit_price": 35000.0,
+     "line_total": 350000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Snack",
+     "unit_price": 10000.0,
+     "line_total": 100000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "botol",
+     "name": "Air mineral",
+     "unit_price": 5000.0,
+     "line_total": 50000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 204,
+   "date": "2026-12-14",
+   "doc_no": "53/BK/2026",
+   "description": "Transport Trip Pengambilan Tunai dari bank (6)",
+   "amount": 200000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "ls",
+     "name": "Transport Trip Pengambilan Tunai dari bank (6)",
+     "unit_price": 200000.0,
+     "line_total": 200000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 206,
+   "date": "2026-12-16",
+   "doc_no": "54/BK/2026",
+   "description": "Transport Trip Pengambilan Tunai dari bank (7)",
+   "amount": 200000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "ls",
+     "name": "Transport Trip Pengambilan Tunai dari bank (7)",
+     "unit_price": 200000.0,
+     "line_total": 200000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 207,
+   "date": "2026-12-16",
+   "doc_no": "55/BK/2026",
+   "description": "Biaya Upah Tenaga Kerja Minggu 4",
+   "amount": 47840000.0,
+   "items": [
+    {
+     "qty": 200.0,
+     "unit": "HOK",
+     "name": "Pekerja",
+     "unit_price": 140000.0,
+     "line_total": 28000000.0,
+     "category": "a"
+    },
+    {
+     "qty": 124.0,
+     "unit": "HOK",
+     "name": "Tukang",
+     "unit_price": 160000.0,
+     "line_total": 19840000.0,
+     "category": "a"
+    }
+   ]
+  },
+  {
+   "row": 210,
+   "date": "2026-12-16",
+   "doc_no": "56/BK/2026",
+   "description": "Pembayaran Material dari Terang Baru",
+   "amount": 23400000.0,
+   "items": [
+    {
+     "qty": 312.0,
+     "unit": "dus",
+     "name": "Keramik 40 x 40 cm polos",
+     "unit_price": 75000.0,
+     "line_total": 23400000.0,
+     "category": "b"
+    }
+   ]
+  },
+  {
+   "row": 213,
+   "date": "2026-12-17",
+   "doc_no": "57/BK/2026",
+   "description": "Transport Trip Pengambilan Tunai dari bank (8)",
+   "amount": 200000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "ls",
+     "name": "Transport Trip Pengambilan Tunai dari bank (8)",
+     "unit_price": 200000.0,
+     "line_total": 200000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 214,
+   "date": "2026-12-17",
+   "doc_no": "58/BK/2026",
+   "description": "Biaya Konsumsi Rapat Koordinasi (9) dari Kejora Snack",
+   "amount": 500000.0,
+   "items": [
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Makan siang",
+     "unit_price": 35000.0,
+     "line_total": 350000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "box",
+     "name": "Snack",
+     "unit_price": 10000.0,
+     "line_total": 100000.0,
+     "category": "d"
+    },
+    {
+     "qty": 10.0,
+     "unit": "botol",
+     "name": "Air mineral",
+     "unit_price": 5000.0,
+     "line_total": 50000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 219,
+   "date": "2026-12-18",
+   "doc_no": "59/BK/2026",
+   "description": "Transport Trip Pengambilan Tunai dari bank (9)",
+   "amount": 200000.0,
+   "items": [
+    {
+     "qty": 1.0,
+     "unit": "ls",
+     "name": "Transport Trip Pengambilan Tunai dari bank (9)",
+     "unit_price": 200000.0,
+     "line_total": 200000.0,
+     "category": "d"
+    }
+   ]
+  },
+  {
+   "row": 220,
+   "date": "2026-12-18",
+   "doc_no": "60/BK/2026",
+   "description": "Pembayaran Meubeleur dari Pendowo Mebel",
+   "amount": 104400000.0,
+   "items": [
+    {
+     "qty": 72.0,
+     "unit": "set",
+     "name": "Meja dan Kursi siswa",
+     "unit_price": 1200000.0,
+     "line_total": 86400000.0,
+     "category": "b"
+    },
+    {
+     "qty": 4.0,
+     "unit": "set",
+     "name": "Meja Dan Kursi Guru",
+     "unit_price": 1800000.0,
+     "line_total": 7200000.0,
+     "category": "b"
+    },
+    {
+     "qty": 4.0,
+     "unit": "bh",
+     "name": "Lemari Administrasi",
+     "unit_price": 2700000.0,
+     "line_total": 10800000.0,
+     "category": "b"
+    }
+   ]
+  }
+ ]
+}
