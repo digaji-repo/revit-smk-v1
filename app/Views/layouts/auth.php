@@ -12,7 +12,8 @@
         (function () {
             if (localStorage.getItem('sim-revit-theme') === 'dark') document.documentElement.classList.add('dark');
             var acc = localStorage.getItem('sim-revit-accent') || 'ios-blue';
-            if (acc && acc !== 'neutral') document.documentElement.setAttribute('data-accent', acc);
+            if (['ios-blue', 'soft-green', 'soft-pink', 'terracotta', 'matte-black'].indexOf(acc) === -1) acc = 'ios-blue';
+            document.documentElement.setAttribute('data-accent', acc);
         })();
     </script>
     <script defer src="<?= base_url('assets/app.js') ?>?v=<?= @filemtime(FCPATH . 'assets/app.js') ?: 1 ?>"></script>

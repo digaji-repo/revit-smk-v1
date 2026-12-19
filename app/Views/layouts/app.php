@@ -74,7 +74,8 @@ foreach (['success' => 'Berhasil', 'error' => 'Gagal', 'warning' => 'Perhatian',
         (function () {
             if (localStorage.getItem('sim-revit-theme') === 'dark') document.documentElement.classList.add('dark');
             var acc = localStorage.getItem('sim-revit-accent') || 'ios-blue';
-            if (acc && acc !== 'neutral') document.documentElement.setAttribute('data-accent', acc);
+            if (['ios-blue', 'soft-green', 'soft-pink', 'terracotta', 'matte-black'].indexOf(acc) === -1) acc = 'ios-blue';
+            document.documentElement.setAttribute('data-accent', acc);
         })();
         window.__FLASH_TOASTS__ = <?= json_encode($flashToasts, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
     </script>

@@ -5,12 +5,10 @@ import { computePosition, flip, shift, offset } from '@floating-ui/dom';
 if (localStorage.getItem('sim-revit-theme') === 'dark') {
   document.documentElement.classList.add('dark');
 }
-const savedAccent = localStorage.getItem('sim-revit-accent') || 'ios-blue';
-if (savedAccent && savedAccent !== 'neutral') {
-  document.documentElement.setAttribute('data-accent', savedAccent);
-} else {
-  document.documentElement.removeAttribute('data-accent');
-}
+const validAccents = ['ios-blue', 'soft-green', 'soft-pink', 'terracotta', 'matte-black'];
+const rawAccent = localStorage.getItem('sim-revit-accent') || 'ios-blue';
+const savedAccent = validAccents.includes(rawAccent) ? rawAccent : 'ios-blue';
+document.documentElement.setAttribute('data-accent', savedAccent);
 
 // Rupiah Normalization Helpers (String-safe, Indonesian format: 1.234.567 or 1.234.567,50)
 window.normalizeRupiah = function normalizeRupiah(input) {
@@ -94,17 +92,16 @@ Alpine.store('toast', {
   },
 });
 
-// Theme Store (Light / Matte Black Dark + Accent Palette)
+// Theme Store (Light / Matte Black Dark + 5 Accent Themes)
 Alpine.store('theme', {
   dark: document.documentElement.classList.contains('dark'),
-  accent: localStorage.getItem('sim-revit-accent') || 'ios-blue',
+  accent: savedAccent,
   accents: [
     { id: 'ios-blue', label: 'Biru iOS', swatch: '#007AFF' },
-    { id: 'neutral', label: 'Monokrom', swatch: '#1c1c1c' },
-    { id: 'emerald', label: 'Hijau Emerald', swatch: '#059669' },
-    { id: 'violet', label: 'Ungu Violet', swatch: '#7C3AED' },
-    { id: 'amber', label: 'Oranye Amber', swatch: '#D97706' },
-    { id: 'rose', label: 'Merah Rose', swatch: '#E11D48' },
+    { id: 'soft-green', label: 'Hijau Soft', swatch: '#4A9E7D' },
+    { id: 'soft-pink', label: 'Pink Soft', swatch: '#C95B82' },
+    { id: 'terracotta', label: 'Oranye Terakota', swatch: '#C65D3B' },
+    { id: 'matte-black', label: 'Hitam Matte', swatch: '#1C1C1C' },
   ],
   toggle() {
     this.dark = !this.dark;
@@ -114,11 +111,7 @@ Alpine.store('theme', {
   setAccent(id) {
     this.accent = id;
     localStorage.setItem('sim-revit-accent', id);
-    if (id === 'neutral') {
-      document.documentElement.removeAttribute('data-accent');
-    } else {
-      document.documentElement.setAttribute('data-accent', id);
-    }
+    document.documentElement.setAttribute('data-accent', id);
   },
   currentSwatch() {
     const found = this.accents.find((a) => a.id === this.accent);

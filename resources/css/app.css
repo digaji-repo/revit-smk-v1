@@ -57,7 +57,7 @@
     --ring: 0 0% 75%;
   }
 
-  /* Accent Color Themes (surfaces stay pure white in light / pure matte-black in dark) */
+  /* 5 Accent Color Themes (surfaces stay pure white in light / pure matte-black in dark) */
   :root[data-accent="ios-blue"] {
     --primary: 211 100% 50%;
     --primary-foreground: 0 0% 100%;
@@ -69,48 +69,48 @@
     --ring: 210 100% 52%;
   }
 
-  :root[data-accent="emerald"] {
-    --primary: 160 84% 31%;
+  :root[data-accent="soft-green"] {
+    --primary: 156 36% 45%;
     --primary-foreground: 0 0% 100%;
-    --ring: 160 84% 31%;
+    --ring: 156 36% 45%;
   }
-  .dark[data-accent="emerald"] {
-    --primary: 160 84% 42%;
+  .dark[data-accent="soft-green"] {
+    --primary: 156 36% 56%;
+    --primary-foreground: 0 0% 6%;
+    --ring: 156 36% 56%;
+  }
+
+  :root[data-accent="soft-pink"] {
+    --primary: 339 51% 57%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 339 51% 57%;
+  }
+  .dark[data-accent="soft-pink"] {
+    --primary: 339 66% 73%;
     --primary-foreground: 0 0% 7%;
-    --ring: 160 84% 42%;
+    --ring: 339 66% 73%;
   }
 
-  :root[data-accent="violet"] {
-    --primary: 262 83% 56%;
+  :root[data-accent="terracotta"] {
+    --primary: 15 55% 50%;
     --primary-foreground: 0 0% 100%;
-    --ring: 262 83% 56%;
+    --ring: 15 55% 50%;
   }
-  .dark[data-accent="violet"] {
-    --primary: 258 90% 66%;
-    --primary-foreground: 0 0% 100%;
-    --ring: 258 90% 66%;
+  .dark[data-accent="terracotta"] {
+    --primary: 15 65% 61%;
+    --primary-foreground: 0 0% 6%;
+    --ring: 15 65% 61%;
   }
 
-  :root[data-accent="amber"] {
-    --primary: 32 95% 44%;
-    --primary-foreground: 0 0% 100%;
-    --ring: 32 95% 44%;
+  :root[data-accent="matte-black"] {
+    --primary: 0 0% 11%;
+    --primary-foreground: 0 0% 98%;
+    --ring: 0 0% 20%;
   }
-  .dark[data-accent="amber"] {
-    --primary: 38 92% 52%;
+  .dark[data-accent="matte-black"] {
+    --primary: 0 0% 93%;
     --primary-foreground: 0 0% 7%;
-    --ring: 38 92% 52%;
-  }
-
-  :root[data-accent="rose"] {
-    --primary: 347 77% 50%;
-    --primary-foreground: 0 0% 100%;
-    --ring: 347 77% 50%;
-  }
-  .dark[data-accent="rose"] {
-    --primary: 350 89% 60%;
-    --primary-foreground: 0 0% 100%;
-    --ring: 350 89% 60%;
+    --ring: 0 0% 75%;
   }
 
   * {
