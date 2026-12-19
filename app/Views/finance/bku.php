@@ -8,6 +8,7 @@
             <p class="text-xs text-muted-foreground mt-0.5">Dibentuk otomatis dari transaksi Bank & Kas Tunai beserta klasifikasi biaya (a/b/c/d) dan posisi penutupan kas.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+            <?= view('partials/info_guide', ['guideKey' => 'bku']) ?>
             <form method="get" class="flex items-center gap-2">
                 <select name="period_id" onchange="this.form.submit()" class="form-select h-9 text-xs w-48">
                     <option value="">Semua Periode</option>

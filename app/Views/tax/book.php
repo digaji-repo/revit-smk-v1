@@ -8,6 +8,7 @@
             <p class="text-xs text-muted-foreground mt-0.5">Rekap DPP, PPN, PPh 22, PPh 21, PPh 4(2), PPh 23, dan Terima Toko otomatis dari transaksi posted.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+            <?= view('partials/info_guide', ['guideKey' => 'pajak']) ?>
             <form method="get">
                 <select name="period_id" onchange="this.form.submit()" class="form-select h-9 text-xs w-44">
                     <option value="">Semua Periode</option>

@@ -20,6 +20,7 @@ $firstCatId = (int) ($categories[0]['id'] ?? 1);
             <p class="text-xs text-muted-foreground mt-0.5">Pencatatan belanja tunai dengan rincian barang, pajak otomatis, dan saldo berjalan.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+            <?= view('partials/info_guide', ['guideKey' => 'bkt']) ?>
             <form method="get" class="flex flex-wrap items-center gap-2">
                 <select name="period_id" onchange="this.form.submit()" class="form-select h-9 text-xs w-44">
                     <option value="">Semua Periode</option>

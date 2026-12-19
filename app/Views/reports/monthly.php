@@ -10,6 +10,7 @@
         <?php if ($report): ?>
             <?php $pId = (int) $report['period']['id']; ?>
             <div class="flex flex-wrap items-center gap-2">
+                <?= view('partials/info_guide', ['guideKey' => 'bulanan']) ?>
                 <form method="get">
                     <select name="period_id" onchange="this.form.submit()" class="form-select h-9 text-xs w-48">
                         <?php foreach ($periods as $p): ?>

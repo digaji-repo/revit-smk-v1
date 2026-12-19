@@ -8,6 +8,7 @@
             <p class="text-xs text-muted-foreground mt-0.5"><?= esc($bank['name'] ?? 'Rekening Bank') ?> · Saldo berjalan otomatis dari transaksi posted.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+            <?= view('partials/info_guide', ['guideKey' => 'bank']) ?>
             <form method="get" class="flex items-center gap-2">
                 <select name="period_id" onchange="this.form.submit()" class="form-select h-9 text-xs w-44">
                     <option value="">Semua Periode</option>
