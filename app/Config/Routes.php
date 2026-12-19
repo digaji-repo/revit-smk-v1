@@ -9,7 +9,6 @@ use CodeIgniter\Router\RouteCollection;
 // Autentikasi (Publik)
 $routes->get('login', 'AuthController::loginForm');
 $routes->post('login', 'AuthController::attempt');
-$routes->post('login/quick', 'AuthController::quickLogin');
 $routes->post('logout', 'AuthController::logout');
 
 // Semua rute aplikasi membutuhkan sesi terautentikasi

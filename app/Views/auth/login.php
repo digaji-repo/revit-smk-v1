@@ -1,7 +1,21 @@
 <?= $this->extend('layouts/auth') ?>
 <?= $this->section('content') ?>
 
-<div class="card p-6 space-y-5">
+<?php
+$devPassword = ENVIRONMENT === 'development' ? (string) (getenv('SEED_PASSWORD') ?: 'Password123!') : '';
+?>
+
+<div class="card p-6 space-y-5"
+     x-data="{
+         email: '<?= esc(old('email') ?: '', 'js') ?>',
+         password: '',
+         showPass: false,
+         fillAccount(em, pw) {
+             this.email = em;
+             this.password = pw;
+             this.$nextTick(() => this.$refs.submitBtn?.focus());
+         }
+     }">
     <div class="flex items-center gap-3">
         <img src="<?= base_url('assets/logo/logo-digaji.png') ?>" alt="Logo Digaji.id" class="h-10 w-10 rounded-lg object-contain shrink-0">
         <div>
@@ -24,40 +38,44 @@
         <?= csrf_field() ?>
         <div>
             <label for="email" class="form-label">Email</label>
-            <input type="email" id="email" name="email" value="<?= esc(old('email') ?: '') ?>" required autofocus
+            <input type="email" id="email" name="email" x-model="email" required autofocus
                    placeholder="bendahara@contoh.test" class="form-input">
         </div>
         <div>
             <label for="password" class="form-label">Kata Sandi</label>
-            <input type="password" id="password" name="password" required placeholder="••••••••" class="form-input">
+            <div class="relative">
+                <input :type="showPass ? 'text' : 'password'" id="password" name="password" x-model="password" required
+                       placeholder="••••••••" class="form-input pr-10">
+                <button type="button" @click="showPass = !showPass"
+                        class="absolute inset-y-0 right-0 flex items-center px-2.5 text-muted-foreground hover:text-foreground"
+                        :title="showPass ? 'Sembunyikan sandi' : 'Lihat sandi'" aria-label="Tampilkan atau sembunyikan kata sandi">
+                    <?= lucide('eye', 15) ?>
+                </button>
+            </div>
         </div>
-        <button type="submit" class="btn btn-primary w-full">Masuk ke Sistem</button>
+        <button type="submit" x-ref="submitBtn" class="btn btn-primary w-full">Masuk ke Sistem</button>
     </form>
 
     <?php if (ENVIRONMENT === 'development'): ?>
         <div class="border-t border-border pt-4 space-y-2.5">
             <div class="flex items-center justify-between text-[11px] text-muted-foreground">
-                <span class="font-semibold text-foreground">Login Cepat (Mode Development)</span>
-                <span class="badge badge-warning text-[10px] py-0">DEV ONLY</span>
+                <span class="font-semibold text-foreground">Isi Akun Cepat (Mode Development)</span>
+                <span class="badge badge-warning text-[10px] py-0">DEV</span>
             </div>
             <div class="grid grid-cols-2 gap-2">
-                <form action="<?= site_url('login/quick') ?>" method="post">
-                    <?= csrf_field() ?>
-                    <input type="hidden" name="quick_role" value="admin">
-                    <button type="submit" class="btn btn-outline btn-sm w-full">
-                        <?= lucide('shield-check', 14) ?> <span>Admin</span>
-                    </button>
-                </form>
-                <form action="<?= site_url('login/quick') ?>" method="post">
-                    <?= csrf_field() ?>
-                    <input type="hidden" name="quick_role" value="bendahara">
-                    <button type="submit" class="btn btn-outline btn-sm w-full">
-                        <?= lucide('wallet', 14) ?> <span>Bendahara</span>
-                    </button>
-                </form>
+                <button type="button"
+                        @click="fillAccount('admin@contoh.test', '<?= esc($devPassword, 'js') ?>')"
+                        class="btn btn-outline btn-sm w-full">
+                    <?= lucide('shield-check', 14) ?> <span>Admin</span>
+                </button>
+                <button type="button"
+                        @click="fillAccount('bendahara@contoh.test', '<?= esc($devPassword, 'js') ?>')"
+                        class="btn btn-outline btn-sm w-full">
+                    <?= lucide('wallet', 14) ?> <span>Bendahara</span>
+                </button>
             </div>
             <p class="text-[11px] text-muted-foreground">
-                Tombol ini otomatis disembunyikan saat <code>CI_ENVIRONMENT = production</code>.
+                Klik untuk mengisi Email &amp; Kata Sandi (tetap bisa diedit). Otomatis disembunyikan saat <code>CI_ENVIRONMENT = production</code>.
             </p>
         </div>
     <?php endif ?>

@@ -74,10 +74,10 @@ Buka **`http://localhost:8080/login`** di browser.
 Pengaturan lingkungan dikendalikan lewat `CI_ENVIRONMENT` pada file `.env`:
 
 - **`CI_ENVIRONMENT = development`**:
-  - Halaman `/login` menampilkan **2 tombol Login Cepat** (*Masuk Cepat: Admin* dan *Masuk Cepat: Bendahara*) agar pengujian lokal lebih praktis tanpa mengetik ulang akun.
+  - Halaman `/login` menampilkan **2 tombol Isi Akun Cepat** (*Admin* dan *Bendahara*) yang otomatis mengisi field Email & Kata Sandi (tetap bisa diedit sebelum menekan *Masuk ke Sistem*).
   - Kata sandi default akun contoh seed dapat diatur via `SEED_PASSWORD` di `.env` (default contoh: `Password123!`).
 - **`CI_ENVIRONMENT = production`**:
-  - Kedua tombol Login Cepat **otomatis disembunyikan** di tampilan login dan endpoint `/login/quick` diblokir oleh server (`404`).
+  - Kedua tombol Isi Akun Cepat **otomatis disembunyikan** di tampilan login.
   - Pastikan mengganti akun contoh dan memakai kata sandi kuat sebelum produksi.
 
 ---

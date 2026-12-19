@@ -28,25 +28,6 @@ final class AuthService
         return $this->startSessionForUser($db, $user, 'login');
     }
 
-    /**
-     * Login cepat khusus mode development (diblokir di production).
-     *
-     * @return array{ok:bool, error?:string, user?:array}
-     */
-    public function attemptQuickDev(string $email): array
-    {
-        if (ENVIRONMENT !== 'development') {
-            return ['ok' => false, 'error' => 'Fitur login cepat hanya tersedia pada mode development.'];
-        }
-        $db   = $this->db ?? db_connect();
-        $user = $db->table('users')->where('email', mb_strtolower(trim($email)))->get()->getRowArray();
-        if (! $user || (int) $user['is_active'] !== 1) {
-            return ['ok' => false, 'error' => 'Akun contoh tidak ditemukan atau nonaktif.'];
-        }
-
-        return $this->startSessionForUser($db, $user, 'quick_login_dev');
-    }
-
     /** @return array{ok:bool, error?:string, user?:array} */
     private function startSessionForUser(BaseConnection $db, array $user, string $auditAction): array
     {
