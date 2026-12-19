@@ -100,10 +100,30 @@ class CashBookController extends BaseController
                 ->get()->getResultArray();
         }
 
+        $sid        = $this->schoolId();
+        $categories = $this->db->table('cost_categories')->where('is_active', 1)->orderBy('sort_order', 'ASC')->get()->getResultArray();
+        $payees     = $this->db->table('payees p')
+            ->select('p.id, p.name, p.kind, tp.has_npwp, tp.tax_group')
+            ->join('payee_tax_profiles tp', 'tp.payee_id = p.id', 'left')
+            ->where('p.school_id', $sid)
+            ->orderBy('p.name', 'ASC')
+            ->get()->getResultArray();
+        $rpdItems = $this->db->table('rpd_items ri')
+            ->select('ri.id, ri.code, ri.description, r.rpd_no')
+            ->join('rpd r', 'r.id = ri.rpd_id')
+            ->where('r.program_id', $pid)
+            ->orderBy('ri.sort_order', 'ASC')
+            ->get()->getResultArray();
+        $openPeriods = array_values(array_filter($periods, static fn ($p) => $p['status'] === 'open'));
+
         return $this->render('finance/cash_book', [
             'title'       => 'Buku Kas Tunai (BKT)',
             'cash'        => $cash,
             'periods'     => $periods,
+            'openPeriods' => $openPeriods,
+            'categories'  => $categories,
+            'payees'      => $payees,
+            'rpdItems'    => $rpdItems,
             'periodId'    => $periodId,
             'search'      => $search,
             'rows'        => $rows,
@@ -271,6 +291,52 @@ class CashBookController extends BaseController
             'items'       => $items,
             'taxes'       => $taxes,
             'attachments' => $attachments,
+        ]);
+    }
+
+    /** Fragmen HTML detail transaksi untuk Slide-Over Drawer. */
+    public function drawer(int $id): string
+    {
+        $pid = $this->programId();
+        $txn = $this->db->table('transactions t')
+            ->select('t.*, a.name AS account_name, a.type AS account_type, p.name AS payee_name, p.kind AS payee_kind, tp.has_npwp, tp.npwp, u.name AS creator_name, ap.name AS approver_name')
+            ->join('accounts a', 'a.id = t.account_id')
+            ->join('payees p', 'p.id = t.payee_id', 'left')
+            ->join('payee_tax_profiles tp', 'tp.payee_id = p.id', 'left')
+            ->join('users u', 'u.id = t.created_by', 'left')
+            ->join('users ap', 'ap.id = t.approved_by', 'left')
+            ->where(['t.id' => $id, 't.program_id' => $pid])
+            ->get()->getRowArray();
+
+        if (! $txn) {
+            return '<div class="p-4 text-xs text-destructive">Transaksi tidak ditemukan.</div>';
+        }
+
+        $items = $this->db->table('transaction_items i')
+            ->select('i.*, c.code AS cat_code, c.name AS cat_name')
+            ->join('cost_categories c', 'c.id = i.category_id', 'left')
+            ->where('i.transaction_id', $id)
+            ->orderBy('i.line_no', 'ASC')
+            ->get()->getResultArray();
+
+        $taxes = $this->db->table('transaction_taxes x')
+            ->select('x.*, tt.code AS tax_code, tt.name AS tax_name, td.ntpn, td.deposit_date')
+            ->join('tax_types tt', 'tt.id = x.tax_type_id')
+            ->join('tax_deposits td', 'td.id = x.deposit_id', 'left')
+            ->where('x.transaction_id', $id)
+            ->get()->getResultArray();
+
+        $attachments = $this->db->table('attachments')
+            ->where(['entity_type' => 'transaction', 'entity_id' => $id])
+            ->orderBy('id', 'DESC')
+            ->get()->getResultArray();
+
+        return view('finance/transaction_drawer', [
+            'txn'         => $txn,
+            'items'       => $items,
+            'taxes'       => $taxes,
+            'attachments' => $attachments,
+            'can'         => fn (string $ability): bool => $this->can($ability),
         ]);
     }
 

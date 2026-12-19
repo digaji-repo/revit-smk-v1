@@ -5,55 +5,56 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222.2 47.4% 11.2%;
+    --foreground: 0 0% 9%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 47.4% 11.2%;
+    --card-foreground: 0 0% 9%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
-    --primary: 221.2 83.2% 38%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 44%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 72.2% 50.6%;
-    --destructive-foreground: 210 40% 98%;
-    --success: 142.1 70.6% 35.3%;
-    --success-foreground: 210 40% 98%;
-    --warning: 37.7 92.1% 42%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 0 0% 11%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 11%;
+    --muted: 0 0% 95.5%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 0 0% 94.5%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 68% 34%;
+    --success-foreground: 0 0% 98%;
+    --warning: 38 92% 42%;
     --warning-foreground: 0 0% 100%;
-    --border: 214.3 31.8% 88%;
-    --input: 214.3 31.8% 84%;
-    --ring: 221.2 83.2% 38%;
+    --border: 0 0% 88%;
+    --input: 0 0% 84%;
+    --ring: 0 0% 20%;
     --radius: 0.5rem;
   }
 
+  /* Pure Matte Black Dark Mode (0% saturation — zero blue tint) */
   .dark {
-    --background: 222.2 47.4% 7%;
-    --foreground: 210 40% 96%;
-    --card: 222.2 47.4% 9.5%;
-    --card-foreground: 210 40% 96%;
-    --popover: 222.2 47.4% 9.5%;
-    --popover-foreground: 210 40% 96%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 16%;
-    --secondary-foreground: 210 40% 96%;
-    --muted: 217.2 32.6% 16%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 16%;
-    --accent-foreground: 210 40% 96%;
-    --destructive: 0 62.8% 50.6%;
-    --destructive-foreground: 210 40% 98%;
-    --success: 142.1 70.6% 45.3%;
-    --success-foreground: 222.2 47.4% 11.2%;
-    --warning: 43.3 96.4% 56.3%;
-    --warning-foreground: 222.2 47.4% 11.2%;
-    --border: 217.2 32.6% 20%;
-    --input: 217.2 32.6% 22%;
-    --ring: 217.2 91.2% 59.8%;
+    --background: 0 0% 6%;
+    --foreground: 0 0% 93%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 10.5%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 0 0% 94%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 92%;
+    --muted: 0 0% 13.5%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 17%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 64% 44%;
+    --success-foreground: 0 0% 7%;
+    --warning: 42 92% 54%;
+    --warning-foreground: 0 0% 7%;
+    --border: 0 0% 18%;
+    --input: 0 0% 21%;
+    --ring: 0 0% 75%;
   }
 
   * {
@@ -75,7 +76,7 @@
   .btn-lg { @apply h-10 px-5 text-sm; }
   .btn-icon { @apply h-9 w-9 p-0; }
   .btn-primary { @apply bg-primary text-primary-foreground hover:opacity-90; }
-  .btn-secondary { @apply bg-secondary text-secondary-foreground border border-border hover:bg-muted; }
+  .btn-secondary { @apply bg-secondary text-secondary-foreground border border-border hover:bg-accent; }
   .btn-ghost { @apply hover:bg-accent hover:text-accent-foreground; }
   .btn-destructive { @apply bg-destructive text-destructive-foreground hover:opacity-90; }
   .btn-outline { @apply border border-input bg-background hover:bg-accent hover:text-accent-foreground; }
@@ -109,7 +110,7 @@
     @apply inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap;
   }
   .badge-neutral { @apply border-border bg-secondary text-secondary-foreground; }
-  .badge-primary { @apply border-primary/30 bg-primary/10 text-primary; }
+  .badge-primary { @apply border-foreground/20 bg-foreground/10 text-foreground; }
   .badge-success { @apply border-success/30 bg-success/10 text-success; }
   .badge-warning { @apply border-warning/30 bg-warning/10 text-warning; }
   .badge-destructive { @apply border-destructive/30 bg-destructive/10 text-destructive; }
@@ -118,20 +119,41 @@
     @apply text-right tabular-nums whitespace-nowrap;
   }
 
+  /* Scrollable Table Container (horizontal + vertical with sticky thead & tfoot) */
+  .table-scroll {
+    @apply w-full overflow-x-auto overflow-y-auto max-h-[65vh] relative;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .table-scroll::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  .table-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .table-scroll::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+  .table-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground));
+  }
+
   .data-table {
     @apply w-full border-collapse text-[13px];
   }
   .data-table thead th {
-    @apply sticky top-0 z-10 bg-muted/95 backdrop-blur-sm border-b border-border px-3 py-2 text-left text-xs font-semibold text-muted-foreground whitespace-nowrap;
+    @apply sticky top-0 z-10 bg-muted border-b border-border px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground whitespace-nowrap;
   }
   .data-table tbody td {
     @apply border-b border-border/70 px-3 py-2 align-top;
   }
   .data-table tbody tr:hover {
-    @apply bg-muted/40;
+    @apply bg-muted/50;
   }
   .data-table tfoot td {
-    @apply border-t-2 border-border bg-muted/60 px-3 py-2 font-semibold;
+    @apply sticky bottom-0 z-10 border-t-2 border-border bg-muted px-3 py-2.5 font-semibold;
   }
 }
 
@@ -141,4 +163,5 @@
   .no-print { display: none !important; }
   body { background: #fff !important; color: #000 !important; font-size: 11px !important; }
   .card { border: none !important; }
+  .table-scroll { max-height: none !important; overflow: visible !important; }
 }

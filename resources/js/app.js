@@ -2,17 +2,54 @@ import Alpine from 'alpinejs';
 import { computePosition, flip, shift, offset } from '@floating-ui/dom';
 
 // Dark mode initializer
-const savedTheme = localStorage.getItem('sim-revit-theme');
-if (savedTheme === 'dark') {
+if (localStorage.getItem('sim-revit-theme') === 'dark') {
   document.documentElement.classList.add('dark');
 }
 
-// Global Toast Store
+// Rupiah Normalization Helpers (String-safe, Indonesian format: 1.234.567 or 1.234.567,50)
+window.normalizeRupiah = function normalizeRupiah(input) {
+  let s = String(input ?? '').trim();
+  if (!s) return { raw: '', display: '' };
+  s = s.replace(/Rp/gi, '').replace(/\s+/g, '');
+
+  // If input looks like standard DB decimal "2975000.00" or "2975000.50" (dot decimal, no comma)
+  if (!s.includes(',') && /^\d+\.\d{1,2}$/.test(s)) {
+    const [intP, decP] = s.split('.');
+    const intClean = intP.replace(/^0+(?=\d)/, '') || '0';
+    const fmtInt = intClean.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    if (decP === '00' || decP === '0') {
+      return { raw: intClean, display: fmtInt };
+    }
+    return { raw: `${intClean}.${decP}`, display: `${fmtInt},${decP}` };
+  }
+
+  // Otherwise treat dots as thousand separators and comma as Indonesian decimal separator
+  s = s.replace(/\./g, '').replace(/[^0-9,]/g, '');
+  if (!s) return { raw: '', display: '' };
+  const parts = s.split(',');
+  const intClean = (parts[0] || '').replace(/^0+(?=\d)/, '');
+  if (!intClean && parts.length === 1) return { raw: '', display: '' };
+  const fmtInt = (intClean || '0').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  if (parts.length > 1) {
+    const dec2 = parts[1].slice(0, 2);
+    return { raw: `${intClean || '0'}.${dec2}`, display: `${fmtInt},${dec2}` };
+  }
+  return { raw: intClean || '0', display: fmtInt };
+};
+
+window.rupiahToFloat = function rupiahToFloat(val) {
+  const { raw } = window.normalizeRupiah(val);
+  const n = parseFloat(raw || '0');
+  return isNaN(n) ? 0 : n;
+};
+
+// Global Toast Store (top-right stacked, auto-dismiss 5s, pause on hover)
 Alpine.store('toast', {
   items: [],
   add({ type = 'info', title = '', message = '', duration = 5000 }) {
+    const normType = type === 'error' ? 'destructive' : type;
     const id = Date.now() + Math.random();
-    const item = { id, type, title, message, paused: false, remaining: duration };
+    const item = { id, type: normType, title, message, paused: false, remaining: duration };
     this.items.push(item);
     this._schedule(item);
   },
@@ -43,13 +80,97 @@ Alpine.store('toast', {
   },
 });
 
-// Theme Store
+// Theme Store (Light / Matte Black Dark)
 Alpine.store('theme', {
   dark: document.documentElement.classList.contains('dark'),
   toggle() {
     this.dark = !this.dark;
     document.documentElement.classList.toggle('dark', this.dark);
     localStorage.setItem('sim-revit-theme', this.dark ? 'dark' : 'light');
+  },
+});
+
+// Collapsible Sidebar Store (Desktop Icon Rail + Mobile Drawer)
+Alpine.store('sidebar', {
+  mobileOpen: false,
+  collapsed: localStorage.getItem('sim-revit-sidebar') === 'collapsed',
+  toggleCollapse() {
+    this.collapsed = !this.collapsed;
+    localStorage.setItem('sim-revit-sidebar', this.collapsed ? 'collapsed' : 'expanded');
+  },
+  openMobile() { this.mobileOpen = true; },
+  closeMobile() { this.mobileOpen = false; },
+});
+
+// Global Slide-Over Detail Drawer (z-50)
+Alpine.store('detailDrawer', {
+  open: false,
+  loading: false,
+  title: '',
+  subtitle: '',
+  html: '',
+  async openUrl(url, title = 'Detail', subtitle = '') {
+    this.title = title;
+    this.subtitle = subtitle;
+    this.html = '';
+    this.loading = true;
+    this.open = true;
+    document.body.style.overflow = 'hidden';
+    try {
+      const res = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+      if (!res.ok) throw new Error('Gagal memuat detail.');
+      this.html = await res.text();
+    } catch (e) {
+      this.html = `<div class="p-4 text-xs text-destructive">Gagal memuat detail: ${e.message}</div>`;
+    } finally {
+      this.loading = false;
+    }
+  },
+  openHtml(title, subtitle, html) {
+    this.title = title;
+    this.subtitle = subtitle;
+    this.html = html;
+    this.loading = false;
+    this.open = true;
+    document.body.style.overflow = 'hidden';
+  },
+  close() {
+    this.open = false;
+    document.body.style.overflow = '';
+  },
+});
+
+// Global Nested / Stacked Preview Modal (Level 2 — z-[70], sits cleanly above CRUD Modals & SlideOver)
+Alpine.store('previewModal', {
+  open: false,
+  title: 'Pratinjau',
+  mode: 'html', // 'html' | 'iframe' | 'image'
+  url: '',
+  html: '',
+  openIframe(title, url) {
+    this.title = title;
+    this.mode = 'iframe';
+    this.url = url;
+    this.html = '';
+    this.open = true;
+  },
+  openImage(title, url) {
+    this.title = title;
+    this.mode = 'image';
+    this.url = url;
+    this.html = '';
+    this.open = true;
+  },
+  openHtml(title, html) {
+    this.title = title;
+    this.mode = 'html';
+    this.url = '';
+    this.html = html;
+    this.open = true;
+  },
+  close() {
+    this.open = false;
+    this.url = '';
   },
 });
 
@@ -65,9 +186,16 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     Alpine.store('cmd').toggle();
   }
+  if (e.key === 'Escape') {
+    if (Alpine.store('previewModal').open) {
+      Alpine.store('previewModal').close();
+    } else if (Alpine.store('detailDrawer').open) {
+      Alpine.store('detailDrawer').close();
+    }
+  }
 });
 
-// Floating UI Tooltip & Popover Directive
+// Floating UI Tooltip & Popover
 Alpine.data('floatingTooltip', (text = '') => ({
   open: false,
   text,
@@ -116,9 +244,10 @@ Alpine.data('dropdownMenu', () => ({
   },
 }));
 
-// Modal on Desktop / Draggable Bottom Sheet on Mobile (< 768px)
+// Modal on Desktop / Draggable Bottom Sheet on Mobile (< 768px) — supports nested Level-2 preview modal
 Alpine.data('modalSheet', (initialOpen = false) => ({
   open: initialOpen,
+  nestedOpen: false,
   dragY: 0,
   startY: 0,
   dragging: false,
@@ -128,11 +257,19 @@ Alpine.data('modalSheet', (initialOpen = false) => ({
     this.dragY = 0;
     document.body.style.overflow = 'hidden';
     this.$nextTick(() => {
-      const focusable = this.$refs.dialog?.querySelector('input, select, textarea, button:not([data-close])');
+      const focusable = this.$refs.dialog?.querySelector('input:not([type=hidden]), select, textarea');
       if (focusable) focusable.focus();
     });
   },
   close() {
+    if (this.nestedOpen || Alpine.store('previewModal').open) return;
+    this.open = false;
+    this.dragY = 0;
+    this.expanded = false;
+    document.body.style.overflow = '';
+  },
+  forceClose() {
+    this.nestedOpen = false;
     this.open = false;
     this.dragY = 0;
     this.expanded = false;
@@ -151,58 +288,26 @@ Alpine.data('modalSheet', (initialOpen = false) => ({
   onTouchEnd() {
     if (!this.dragging) return;
     this.dragging = false;
-    if (this.dragY > 110) this.close();
+    if (this.dragY > 110) this.forceClose();
     else this.dragY = 0;
   },
 }));
 
-// Money Input (String-only, no JS float arithmetic, Indonesian mask: 1.234.567,00)
+// Money Input (String-only, Indonesian Rupiah mask: 1.234.567 or 1.234.567,50)
 Alpine.data('moneyInput', (initialValue = '') => ({
   raw: '',
   display: '',
   init() {
-    this.setFromNumericString(String(initialValue ?? ''));
-  },
-  setFromNumericString(val) {
-    const clean = val.replace(/[^0-9.]/g, '');
-    if (!clean) {
-      this.raw = '';
-      this.display = '';
-      return;
-    }
-    const [intPart, decPart] = clean.split('.');
-    const intClean = intPart.replace(/^0+(?=\d)/, '') || '0';
-    const formattedInt = intClean.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    if (decPart !== undefined && decPart.length > 0 && decPart !== '00') {
-      const dec2 = decPart.slice(0, 2);
-      this.raw = `${intClean}.${dec2}`;
-      this.display = `${formattedInt},${dec2}`;
-    } else {
-      this.raw = intClean;
-      this.display = formattedInt;
-    }
+    const res = window.normalizeRupiah(initialValue);
+    this.raw = res.raw;
+    this.display = res.display;
   },
   onInput(e) {
-    let v = e.target.value;
-    // Allow digits and comma as Indonesian decimal separator
-    v = v.replace(/[^0-9,]/g, '');
-    const parts = v.split(',');
-    const intClean = (parts[0] || '').replace(/^0+(?=\d)/, '');
-    if (!intClean && parts.length === 1) {
-      this.raw = '';
-      this.display = '';
-      return;
-    }
-    const formattedInt = (intClean || '0').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    if (parts.length > 1) {
-      const dec2 = parts[1].slice(0, 2);
-      this.raw = `${intClean || '0'}.${dec2}`;
-      this.display = `${formattedInt},${dec2}`;
-    } else {
-      this.raw = intClean || '0';
-      this.display = formattedInt;
-    }
-    this.$dispatch('money-change', { raw: this.raw });
+    const res = window.normalizeRupiah(e.target.value);
+    this.raw = res.raw;
+    this.display = res.display;
+    e.target.value = res.display;
+    this.$dispatch('money-change', { raw: this.raw, display: this.display });
   },
 }));
 
@@ -227,7 +332,7 @@ Alpine.data('datePicker', ({ value = '', min = '', max = '' } = {}) => ({
   },
   get calendarCells() {
     const first = new Date(this.viewYear, this.viewMonth, 1);
-    const startOffset = (first.getDay() + 6) % 7; // Monday = 0
+    const startOffset = (first.getDay() + 6) % 7;
     const daysInMonth = new Date(this.viewYear, this.viewMonth + 1, 0).getDate();
     const cells = [];
     for (let i = 0; i < startOffset; i++) cells.push(null);
@@ -267,7 +372,7 @@ Alpine.data('datePicker', ({ value = '', min = '', max = '' } = {}) => ({
   },
 }));
 
-// Searchable Select (local or server fetch with debounce, single/multi)
+// Searchable Select
 Alpine.data('searchableSelect', ({ options = [], selected = null, url = '', multiple = false } = {}) => ({
   open: false,
   query: '',

@@ -109,17 +109,23 @@
                 <h2 class="text-sm font-semibold">Transaksi Terakhir</h2>
                 <a href="<?= site_url('bkt') ?>" class="text-xs text-primary hover:underline">Lihat semua di BKT →</a>
             </div>
-            <div class="overflow-x-auto">
+            <div class="table-scroll max-h-96">
                 <table class="data-table">
                     <thead>
                         <tr><th>Tanggal</th><th>Rekening</th><th>No. Bukti</th><th>Uraian</th><th class="text-right">Jumlah</th><th>Status</th></tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($recentTxns as $t): ?>
+                        <?php foreach ($recentTxns as $t): $tid = (int) $t['id']; ?>
                             <tr>
                                 <td class="tabular-nums whitespace-nowrap"><?= esc(tgl_indo($t['txn_date'])) ?></td>
                                 <td><span class="badge badge-neutral"><?= esc($t['account_type']) ?></span></td>
-                                <td class="font-medium tabular-nums"><a href="<?= site_url('transaksi/' . (int) $t['id']) ?>" class="text-primary hover:underline"><?= esc($t['doc_no'] ?: '-') ?></a></td>
+                                <td class="font-medium tabular-nums">
+                                    <button type="button"
+                                            @click="$store.detailDrawer.openUrl('<?= site_url('transaksi/' . $tid . '/drawer') ?>', 'Detail <?= esc($t['doc_no'] ?: '#' . $tid, 'js') ?>', '<?= esc(tgl_indo($t['txn_date'], true), 'js') ?>')"
+                                            class="underline decoration-dotted hover:decoration-solid">
+                                        <?= esc($t['doc_no'] ?: '-') ?>
+                                    </button>
+                                </td>
                                 <td class="max-w-md truncate"><?= esc($t['description']) ?></td>
                                 <td class="num font-medium <?= $t['direction'] === 'IN' ? 'text-success' : '' ?>"><?= ($t['direction'] === 'IN' ? '+ ' : '- ') . rupiah($t['amount'], false) ?></td>
                                 <td><?= view_cell('App\Cells\BadgeCell', ['status' => $t['status']]) ?></td>

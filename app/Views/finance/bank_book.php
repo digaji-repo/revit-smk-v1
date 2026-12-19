@@ -100,7 +100,7 @@
 
     <!-- Tabel Buku Bank -->
     <div class="card overflow-hidden">
-        <div class="hidden md:block overflow-x-auto">
+        <div class="hidden md:block table-scroll">
             <table class="data-table">
                 <thead>
                     <tr>
@@ -114,12 +114,16 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($rows as $i => $r): ?>
+                    <?php foreach ($rows as $i => $r): $tid = (int) $r['id']; ?>
                         <tr>
                             <td class="text-muted-foreground tabular-nums"><?= $i + 1 ?></td>
                             <td class="tabular-nums whitespace-nowrap"><?= esc(tgl_indo($r['txn_date'])) ?></td>
                             <td class="font-medium tabular-nums">
-                                <a href="<?= site_url('transaksi/' . (int) $r['id']) ?>" class="text-primary hover:underline"><?= esc($r['doc_no'] ?: '-') ?></a>
+                                <button type="button"
+                                        @click="$store.detailDrawer.openUrl('<?= site_url('transaksi/' . $tid . '/drawer') ?>', 'Detail <?= esc($r['doc_no'] ?: '#' . $tid, 'js') ?>', '<?= esc(tgl_indo($r['txn_date'], true), 'js') ?>')"
+                                        class="underline decoration-dotted hover:decoration-solid">
+                                    <?= esc($r['doc_no'] ?: '-') ?>
+                                </button>
                             </td>
                             <td><?= esc($r['description']) ?></td>
                             <td class="num text-success font-medium"><?= $r['masuk'] !== null ? rupiah($r['masuk'], false) : '-' ?></td>
@@ -146,8 +150,10 @@
 
         <!-- Mobile Card List -->
         <div class="md:hidden divide-y divide-border">
-            <?php foreach ($rows as $r): ?>
-                <a href="<?= site_url('transaksi/' . (int) $r['id']) ?>" class="block p-3.5 hover:bg-muted/30">
+            <?php foreach ($rows as $r): $tid = (int) $r['id']; ?>
+                <button type="button"
+                        @click="$store.detailDrawer.openUrl('<?= site_url('transaksi/' . $tid . '/drawer') ?>', 'Detail <?= esc($r['doc_no'] ?: '#' . $tid, 'js') ?>', '<?= esc(tgl_indo($r['txn_date'], true), 'js') ?>')"
+                        class="w-full text-left block p-3.5 hover:bg-muted/30">
                     <div class="flex items-center justify-between text-xs text-muted-foreground">
                         <span class="font-semibold text-foreground tabular-nums"><?= esc($r['doc_no'] ?: '-') ?></span>
                         <span class="tabular-nums"><?= esc(tgl_indo($r['txn_date'])) ?></span>
@@ -159,7 +165,7 @@
                         </span>
                         <span class="text-muted-foreground">Saldo: <strong class="text-foreground"><?= rupiah($r['saldo']) ?></strong></span>
                     </div>
-                </a>
+                </button>
             <?php endforeach ?>
         </div>
     </div>

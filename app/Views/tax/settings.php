@@ -91,7 +91,7 @@
         <form method="get" class="grid grid-cols-2 md:grid-cols-6 gap-3 items-end">
             <input type="hidden" name="simulate" value="1">
             <div><label class="form-label">Tanggal</label><input type="date" name="sim_date" value="<?= esc($simInput['txn_date']) ?>" class="form-input h-9 text-xs"></div>
-            <div><label class="form-label">Nilai Kuitansi (Rp)</label><input type="text" name="sim_amount" value="<?= esc($simInput['amount']) ?>" class="form-input h-9 text-xs text-right tabular-nums"></div>
+            <div><?= view_cell('App\Cells\MoneyInputCell', ['name' => 'sim_amount', 'label' => 'Nilai Kuitansi', 'value' => (string) $simInput['amount']]) ?></div>
             <div>
                 <label class="form-label">Kategori</label>
                 <select name="sim_category" class="form-select h-9 text-xs">
@@ -140,7 +140,7 @@
 
     <!-- Daftar Aturan Pajak -->
     <div class="card overflow-hidden">
-        <div class="overflow-x-auto">
+        <div class="table-scroll">
             <table class="data-table">
                 <thead>
                     <tr>

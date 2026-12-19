@@ -18,7 +18,9 @@
                 </select>
             </form>
             <?php if ($periodId && $honorariums !== []): ?>
-                <a href="<?= site_url('honor/cetak?period_id=' . (int) $periodId) ?>" target="_blank" class="btn btn-outline btn-sm h-9"><?= lucide('printer', 15) ?> Cetak Tanda Terima</a>
+                <button type="button"
+                        @click="$store.previewModal.openIframe('Pratinjau Tanda Terima Honor Panitia', '<?= site_url('honor/cetak?period_id=' . (int) $periodId) ?>')"
+                        class="btn btn-outline btn-sm h-9"><?= lucide('eye', 15) ?> Pratinjau Cetak</button>
             <?php endif ?>
         </div>
     </div>
@@ -49,7 +51,7 @@
                 </div>
             <?php endif ?>
         </div>
-        <div class="overflow-x-auto">
+        <div class="table-scroll">
             <table class="data-table">
                 <thead>
                     <tr><th>No</th><th>Nama & NIP</th><th>Jabatan</th><th>Golongan</th><th class="text-right">Bruto (Rp)</th><th class="text-right">PPh 21 (Rp)</th><th class="text-right">Diterima (Rp)</th><th>Status / Bukti</th></tr>
@@ -139,7 +141,7 @@
                 </div>
             <?php endif ?>
         </div>
-        <div class="overflow-x-auto">
+        <div class="table-scroll">
             <table class="data-table">
                 <thead><tr><th>Nama</th><th>Jabatan</th><th>Pangkat/Gol</th><th>Kelompok Pajak</th><th class="text-right">Honor / Bulan</th></tr></thead>
                 <tbody>

@@ -8,21 +8,41 @@
             <p class="text-xs text-muted-foreground mt-0.5">Periode yang dikunci menolak semua transaksi baru/perubahan di level aplikasi dan database (BR-08).</p>
         </div>
         <?php if ($can('period.manage')): ?>
-            <form action="<?= site_url('periode') ?>" method="post" class="flex items-center gap-2">
-                <?= csrf_field() ?>
-                <select name="month" class="form-select h-9 text-xs w-32">
-                    <?php for ($m = 1; $m <= 12; $m++): ?>
-                        <option value="<?= $m ?>" <?= $m === (int) date('n') ? 'selected' : '' ?>><?= nama_bulan($m) ?></option>
-                    <?php endfor ?>
-                </select>
-                <input type="number" name="year" value="<?= esc((string) ($activeProgram['fiscal_year'] ?? date('Y'))) ?>" class="form-input h-9 text-xs w-24 tabular-nums">
-                <button type="submit" class="btn btn-primary btn-sm h-9"><?= lucide('plus', 14) ?> Buka Periode</button>
-            </form>
+            <div x-data="modalSheet(false)">
+                <button type="button" @click="show()" class="btn btn-primary btn-sm h-9"><?= lucide('plus', 14) ?> Buka Periode Baru</button>
+                <div x-show="open" x-cloak @keydown.escape.window="close()" class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/60">
+                    <div @click.outside="close()" x-ref="dialog" class="w-full md:max-w-sm rounded-t-xl md:rounded-lg border border-border bg-card p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-semibold">Buka Periode Bulan Baru</h3>
+                            <button type="button" @click="close()" class="btn btn-ghost btn-icon h-7 w-7"><?= lucide('x', 15) ?></button>
+                        </div>
+                        <form action="<?= site_url('periode') ?>" method="post" class="space-y-3">
+                            <?= csrf_field() ?>
+                            <div>
+                                <label class="form-label">Bulan *</label>
+                                <select name="month" class="form-select">
+                                    <?php for ($m = 1; $m <= 12; $m++): ?>
+                                        <option value="<?= $m ?>" <?= $m === (int) date('n') ? 'selected' : '' ?>><?= nama_bulan($m) ?></option>
+                                    <?php endfor ?>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">Tahun *</label>
+                                <input type="number" name="year" value="<?= esc((string) ($activeProgram['fiscal_year'] ?? date('Y'))) ?>" required class="form-input tabular-nums">
+                            </div>
+                            <div class="flex justify-end gap-2 pt-2">
+                                <button type="button" @click="close()" class="btn btn-secondary btn-sm">Batal</button>
+                                <button type="submit" class="btn btn-primary btn-sm">Buka Periode</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         <?php endif ?>
     </div>
 
     <div class="card overflow-hidden">
-        <div class="overflow-x-auto">
+        <div class="table-scroll">
             <table class="data-table">
                 <thead>
                     <tr>

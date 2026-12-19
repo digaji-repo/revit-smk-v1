@@ -50,6 +50,14 @@ $isActive = static function (string $url) use ($currentUri): bool {
     }
     return $currentUri === $u || str_starts_with($currentUri, $u . '/');
 };
+
+$flashToasts = [];
+foreach (['success' => 'Berhasil', 'error' => 'Gagal', 'warning' => 'Perhatian', 'info' => 'Informasi'] as $fk => $ftitle) {
+    $msg = session()->getFlashdata($fk);
+    if ($msg) {
+        $flashToasts[] = ['type' => $fk, 'title' => $ftitle, 'message' => (string) $msg];
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="id" class="h-full">
@@ -64,30 +72,38 @@ $isActive = static function (string $url) use ($currentUri): bool {
     <link rel="stylesheet" href="<?= base_url('assets/app.css') ?>">
     <script defer src="<?= base_url('assets/app.js') ?>"></script>
 </head>
-<body class="h-full bg-background text-foreground" x-data="{ sidebarOpen: false }">
+<body class="h-full bg-background text-foreground"
+      x-data
+      x-init="
+          const flashes = <?= esc(json_encode($flashToasts, JSON_UNESCAPED_UNICODE), 'attr') ?>;
+          flashes.forEach(f => $store.toast.add(f));
+      ">
 
 <div class="min-h-full flex">
     <!-- Mobile Backdrop -->
-    <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false"
-         class="fixed inset-0 z-40 bg-black/50 lg:hidden no-print"></div>
+    <div x-show="$store.sidebar.mobileOpen" x-cloak @click="$store.sidebar.closeMobile()"
+         class="fixed inset-0 z-40 bg-black/60 lg:hidden no-print"></div>
 
-    <!-- Sidebar -->
-    <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-           class="fixed inset-y-0 left-0 z-50 w-64 border-r border-border bg-card flex flex-col transition-transform duration-150 lg:static lg:z-auto no-print">
-        <div class="h-14 px-4 border-b border-border flex items-center justify-between gap-2">
-            <a href="<?= site_url('/') ?>" class="flex items-center gap-2.5 min-w-0">
+    <!-- Collapsible Sidebar (Desktop Icon Rail <-> Full) -->
+    <aside :class="[
+               $store.sidebar.mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
+               $store.sidebar.collapsed ? 'lg:w-[68px]' : 'lg:w-64'
+           ]"
+           class="fixed inset-y-0 left-0 z-40 w-64 border-r border-border bg-card flex flex-col transition-all duration-200 lg:sticky lg:top-0 lg:h-screen shrink-0 no-print">
+        <div class="h-14 px-3 border-b border-border flex items-center justify-between gap-2">
+            <a href="<?= site_url('/') ?>" class="flex items-center gap-2.5 min-w-0" :class="$store.sidebar.collapsed ? 'lg:mx-auto' : ''" title="SIM-REVIT">
                 <span class="h-8 w-8 rounded-md bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">SR</span>
-                <div class="min-w-0">
+                <div class="min-w-0" :class="$store.sidebar.collapsed ? 'lg:hidden' : ''">
                     <div class="text-sm font-semibold leading-tight truncate">SIM-REVIT</div>
                     <div class="text-[11px] text-muted-foreground truncate">Keuangan Revitalisasi</div>
                 </div>
             </a>
-            <button type="button" @click="sidebarOpen = false" class="lg:hidden btn btn-ghost btn-icon h-8 w-8" aria-label="Tutup menu">
+            <button type="button" @click="$store.sidebar.closeMobile()" class="lg:hidden btn btn-ghost btn-icon h-8 w-8" aria-label="Tutup menu">
                 <?= lucide('x', 18) ?>
             </button>
         </div>
 
-        <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-5" aria-label="Navigasi Utama">
+        <nav class="flex-1 overflow-y-auto px-2.5 py-3 space-y-4" aria-label="Navigasi Utama">
             <?php foreach ($navGroups as $groupLabel => $items): ?>
                 <?php
                 $visible = array_filter($items, static fn ($it) => in_array('*', $it['roles'], true) || in_array($role, $it['roles'], true));
@@ -96,17 +112,21 @@ $isActive = static function (string $url) use ($currentUri): bool {
                 }
                 ?>
                 <div>
-                    <div class="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <div :class="$store.sidebar.collapsed ? 'lg:hidden' : ''"
+                         class="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground truncate">
                         <?= esc($groupLabel) ?>
                     </div>
+                    <div :class="$store.sidebar.collapsed ? 'hidden lg:block my-2 border-t border-border/70' : 'hidden'"></div>
                     <ul class="space-y-0.5">
                         <?php foreach ($visible as $it): ?>
                             <?php $active = $isActive($it['url']); ?>
                             <li>
                                 <a href="<?= site_url($it['url']) ?>"
+                                   title="<?= esc($it['label'], 'attr') ?>"
+                                   :class="$store.sidebar.collapsed ? 'lg:justify-center lg:px-0' : ''"
                                    class="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors <?= $active ? 'bg-primary text-primary-foreground' : 'text-foreground/80 hover:bg-accent hover:text-foreground' ?>">
                                     <?= lucide($it['icon'], 18) ?>
-                                    <span class="truncate"><?= esc($it['label']) ?></span>
+                                    <span class="truncate" :class="$store.sidebar.collapsed ? 'lg:hidden' : ''"><?= esc($it['label']) ?></span>
                                 </a>
                             </li>
                         <?php endforeach ?>
@@ -116,9 +136,9 @@ $isActive = static function (string $url) use ($currentUri): bool {
         </nav>
 
         <?php if ($user): ?>
-            <div class="border-t border-border p-3 text-xs">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="min-w-0">
+            <div class="border-t border-border p-2.5 text-xs">
+                <div class="flex items-center justify-between gap-2" :class="$store.sidebar.collapsed ? 'lg:justify-center' : ''">
+                    <div class="min-w-0" :class="$store.sidebar.collapsed ? 'lg:hidden' : ''">
                         <div class="font-medium truncate"><?= esc($user['name']) ?></div>
                         <div class="text-muted-foreground uppercase tracking-wide text-[10px]"><?= esc(str_replace('_', ' ', $role)) ?></div>
                     </div>
@@ -138,8 +158,17 @@ $isActive = static function (string $url) use ($currentUri): bool {
         <!-- Topbar -->
         <header class="sticky top-0 z-30 h-14 border-b border-border bg-background/95 backdrop-blur px-4 flex items-center justify-between gap-3 no-print">
             <div class="flex items-center gap-2 min-w-0">
-                <button type="button" @click="sidebarOpen = true" class="lg:hidden btn btn-ghost btn-icon h-8 w-8" aria-label="Buka menu">
+                <!-- Mobile menu toggle -->
+                <button type="button" @click="$store.sidebar.openMobile()" class="lg:hidden btn btn-ghost btn-icon h-8 w-8" aria-label="Buka menu">
                     <?= lucide('menu', 18) ?>
+                </button>
+                <!-- Desktop icon-rail collapse toggle -->
+                <button type="button" @click="$store.sidebar.toggleCollapse()"
+                        class="hidden lg:inline-flex btn btn-ghost btn-icon h-8 w-8 text-muted-foreground hover:text-foreground"
+                        :title="$store.sidebar.collapsed ? 'Perluas sidebar' : 'Ciutkan sidebar menjadi ikon'"
+                        aria-label="Toggle sidebar">
+                    <span x-show="!$store.sidebar.collapsed"><?= lucide('panel-left-close', 18) ?></span>
+                    <span x-show="$store.sidebar.collapsed" x-cloak><?= lucide('panel-left-open', 18) ?></span>
                 </button>
 
                 <?php if ($activeSchool): ?>
@@ -176,7 +205,7 @@ $isActive = static function (string $url) use ($currentUri): bool {
                 </button>
 
                 <button type="button" @click="$store.theme.toggle()"
-                        class="btn btn-ghost btn-icon h-8 w-8" aria-label="Ubah tema gelap/terang" title="Ubah tema">
+                        class="btn btn-ghost btn-icon h-8 w-8" aria-label="Ubah tema gelap/terang" title="Ubah mode gelap/terang">
                     <span x-show="!$store.theme.dark"><?= lucide('moon', 16) ?></span>
                     <span x-show="$store.theme.dark" x-cloak><?= lucide('sun', 16) ?></span>
                 </button>
@@ -184,46 +213,102 @@ $isActive = static function (string $url) use ($currentUri): bool {
         </header>
 
         <!-- Content -->
-        <main class="flex-1 p-4 md:p-6 max-w-[1440px] w-full mx-auto">
-            <?php if (session()->getFlashdata('success')): ?>
-                <div class="mb-4"><?= view_cell('App\Cells\AlertCell', ['type' => 'success', 'title' => 'Berhasil', 'message' => (string) session()->getFlashdata('success')]) ?></div>
-            <?php endif ?>
-            <?php if (session()->getFlashdata('error')): ?>
-                <div class="mb-4"><?= view_cell('App\Cells\AlertCell', ['type' => 'destructive', 'title' => 'Gagal', 'message' => (string) session()->getFlashdata('error')]) ?></div>
-            <?php endif ?>
-            <?php if (session()->getFlashdata('warning')): ?>
-                <div class="mb-4"><?= view_cell('App\Cells\AlertCell', ['type' => 'warning', 'title' => 'Perhatian', 'message' => (string) session()->getFlashdata('warning')]) ?></div>
-            <?php endif ?>
-
+        <main class="flex-1 p-4 md:p-6 max-w-[1440px] w-full mx-auto min-w-0">
             <?= $this->renderSection('content') ?>
         </main>
     </div>
 </div>
 
-<!-- Global Toast Stack -->
-<div class="fixed top-4 right-4 z-[60] flex flex-col gap-2 w-80 max-w-[calc(100vw-2rem)] no-print" aria-live="polite">
+<!-- Global Top-Right Alert / Toast Stack (z-[80]) -->
+<div class="fixed top-4 right-4 z-[80] flex flex-col gap-2 w-80 max-w-[calc(100vw-2rem)] no-print pointer-events-none" aria-live="polite">
     <template x-for="item in $store.toast.items" :key="item.id">
         <div @mouseenter="$store.toast.pause(item.id)" @mouseleave="$store.toast.resume(item.id)"
-             class="rounded-lg border border-border bg-popover p-3.5 text-popover-foreground flex items-start gap-2.5"
+             class="pointer-events-auto rounded-lg border border-border bg-popover p-3.5 text-popover-foreground flex items-start gap-2.5 border-l-4 transition-all"
              :class="{
-                'border-success/40': item.type === 'success',
-                'border-destructive/40': item.type === 'destructive',
-                'border-warning/40': item.type === 'warning'
+                'border-l-success': item.type === 'success',
+                'border-l-destructive': item.type === 'destructive',
+                'border-l-warning': item.type === 'warning',
+                'border-l-foreground': item.type === 'info'
              }">
+            <span class="mt-0.5 shrink-0"
+                  :class="{
+                      'text-success': item.type === 'success',
+                      'text-destructive': item.type === 'destructive',
+                      'text-warning': item.type === 'warning',
+                      'text-foreground': item.type === 'info'
+                  }">
+                <template x-if="item.type === 'success'"><?= lucide('check', 16) ?></template>
+                <template x-if="item.type === 'destructive' || item.type === 'warning'"><?= lucide('alert-triangle', 16) ?></template>
+                <template x-if="item.type === 'info'"><?= lucide('info', 16) ?></template>
+            </span>
             <div class="flex-1 min-w-0">
                 <p class="text-xs font-semibold" x-text="item.title"></p>
-                <p class="text-xs text-muted-foreground mt-0.5" x-text="item.message"></p>
+                <p class="text-xs text-muted-foreground mt-0.5 break-words" x-text="item.message"></p>
             </div>
-            <button type="button" @click="$store.toast.remove(item.id)" class="text-muted-foreground hover:text-foreground">
+            <button type="button" @click="$store.toast.remove(item.id)" class="text-muted-foreground hover:text-foreground shrink-0" aria-label="Tutup">
                 <?= lucide('x', 14) ?>
             </button>
         </div>
     </template>
 </div>
 
+<!-- Global Detail Slide-Over Panel (z-50) -->
+<div x-show="$store.detailDrawer.open" x-cloak class="fixed inset-0 z-50 flex justify-end bg-black/60 no-print">
+    <div @click.outside="$store.detailDrawer.close()"
+         class="w-full max-w-xl bg-card border-l border-border h-full flex flex-col">
+        <div class="px-5 py-4 border-b border-border flex items-center justify-between gap-3 shrink-0">
+            <div class="min-w-0">
+                <h3 class="text-sm font-semibold truncate" x-text="$store.detailDrawer.title"></h3>
+                <p class="text-xs text-muted-foreground truncate mt-0.5" x-show="$store.detailDrawer.subtitle" x-text="$store.detailDrawer.subtitle"></p>
+            </div>
+            <button type="button" @click="$store.detailDrawer.close()" class="btn btn-ghost btn-icon h-8 w-8 shrink-0" aria-label="Tutup panel">
+                <?= lucide('x', 16) ?>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-5">
+            <div x-show="$store.detailDrawer.loading" class="py-12 text-center text-xs text-muted-foreground">Memuat detail...</div>
+            <div x-show="!$store.detailDrawer.loading" x-html="$store.detailDrawer.html"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Global Stacked Preview Modal — Level 2 (z-[70], di atas Modal CRUD & Slide-Over) -->
+<div x-show="$store.previewModal.open" x-cloak class="fixed inset-0 z-[70] flex items-end md:items-center justify-center bg-black/70 p-0 md:p-4 no-print">
+    <div @click.outside="$store.previewModal.close()"
+         class="w-full md:max-w-4xl max-h-[92vh] rounded-t-xl md:rounded-lg border border-border bg-card flex flex-col overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-border flex items-center justify-between gap-3 shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="badge badge-neutral text-[10px]">Pratinjau</span>
+                <h3 class="text-sm font-semibold truncate" x-text="$store.previewModal.title"></h3>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <template x-if="$store.previewModal.url">
+                    <a :href="$store.previewModal.url" target="_blank" class="btn btn-outline btn-sm h-7 text-xs">Buka Tab Baru</a>
+                </template>
+                <button type="button" @click="$store.previewModal.close()" class="btn btn-ghost btn-icon h-7 w-7" aria-label="Tutup pratinjau">
+                    <?= lucide('x', 15) ?>
+                </button>
+            </div>
+        </div>
+        <div class="flex-1 overflow-auto p-4 bg-muted/20">
+            <template x-if="$store.previewModal.mode === 'iframe'">
+                <iframe :src="$store.previewModal.url" class="w-full h-[72vh] rounded border border-border bg-white"></iframe>
+            </template>
+            <template x-if="$store.previewModal.mode === 'image'">
+                <div class="flex justify-center">
+                    <img :src="$store.previewModal.url" alt="Lampiran" class="max-h-[72vh] rounded border border-border object-contain">
+                </div>
+            </template>
+            <template x-if="$store.previewModal.mode === 'html'">
+                <div x-html="$store.previewModal.html"></div>
+            </template>
+        </div>
+    </div>
+</div>
+
 <!-- Command Palette (Ctrl+K) -->
 <div x-show="$store.cmd.open" x-cloak @keydown.escape.window="$store.cmd.close()"
-     class="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/50 no-print"
+     class="fixed inset-0 z-[65] flex items-start justify-center pt-20 px-4 bg-black/60 no-print"
      x-data="{
          q: '',
          links: [

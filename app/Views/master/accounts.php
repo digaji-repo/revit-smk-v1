@@ -39,7 +39,7 @@
             <h2 class="text-sm font-semibold">Tahap Pencairan Dana (Direktorat PSMP)</h2>
             <a href="<?= site_url('buku-bank') ?>" class="btn btn-primary btn-sm h-8">Catat Dana Masuk di Buku Bank</a>
         </div>
-        <div class="overflow-x-auto">
+        <div class="table-scroll">
             <table class="data-table">
                 <thead>
                     <tr>

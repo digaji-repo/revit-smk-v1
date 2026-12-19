@@ -124,7 +124,7 @@
             </div>
 
             <div class="card overflow-hidden">
-                <div class="overflow-x-auto max-h-[480px]">
+                <div class="table-scroll">
                     <table class="data-table">
                         <thead>
                             <tr><th>Baris</th><th>Tanggal</th><th>No. Bukti</th><th>Uraian</th><th class="text-right">Masuk</th><th class="text-right">Keluar</th><th class="text-right">Saldo Excel</th><th>Status</th></tr>

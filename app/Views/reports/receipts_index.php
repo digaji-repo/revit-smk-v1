@@ -20,7 +20,7 @@
     </div>
 
     <div class="card overflow-hidden">
-        <div class="overflow-x-auto">
+        <div class="table-scroll">
             <table class="data-table">
                 <thead>
                     <tr>
@@ -29,20 +29,28 @@
                         <th>Uraian Pembayaran</th>
                         <th>Penerima</th>
                         <th class="text-right">Jumlah (Rp)</th>
-                        <th class="w-40">Cetak</th>
+                        <th class="w-48">Aksi & Pratinjau</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($rows as $r): ?>
+                    <?php foreach ($rows as $r): $tid = (int) $r['id']; ?>
                         <tr>
-                            <td class="font-medium tabular-nums"><?= esc($r['doc_no']) ?></td>
+                            <td class="font-medium tabular-nums">
+                                <button type="button"
+                                        @click="$store.detailDrawer.openUrl('<?= site_url('transaksi/' . $tid . '/drawer') ?>', 'Detail <?= esc($r['doc_no'], 'js') ?>', '<?= esc(tgl_indo($r['txn_date'], true), 'js') ?>')"
+                                        class="underline decoration-dotted hover:decoration-solid">
+                                    <?= esc($r['doc_no']) ?>
+                                </button>
+                            </td>
                             <td class="tabular-nums"><?= esc(tgl_indo($r['txn_date'])) ?></td>
                             <td><?= esc($r['description']) ?></td>
                             <td class="text-xs"><?= esc($r['payee_name'] ?: '-') ?></td>
                             <td class="num font-medium"><?= rupiah($r['amount'], false) ?></td>
                             <td class="whitespace-nowrap space-x-1">
-                                <a href="<?= site_url('kuitansi/' . (int) $r['id']) ?>" target="_blank" class="btn btn-outline btn-sm h-7 text-xs"><?= lucide('printer', 13) ?> Cetak</a>
-                                <a href="<?= site_url('kuitansi/' . (int) $r['id'] . '/pdf') ?>" target="_blank" class="btn btn-secondary btn-sm h-7 text-xs">PDF</a>
+                                <button type="button"
+                                        @click="$store.previewModal.openIframe('Pratinjau Kuitansi <?= esc($r['doc_no'], 'js') ?>', '<?= site_url('kuitansi/' . $tid) ?>')"
+                                        class="btn btn-outline btn-sm h-7 text-xs"><?= lucide('eye', 13) ?> Pratinjau</button>
+                                <a href="<?= site_url('kuitansi/' . $tid . '/pdf') ?>" target="_blank" class="btn btn-secondary btn-sm h-7 text-xs">PDF</a>
                             </td>
                         </tr>
                     <?php endforeach ?>

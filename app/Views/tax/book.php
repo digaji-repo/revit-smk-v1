@@ -36,7 +36,7 @@
     </div>
 
     <div class="card overflow-hidden">
-        <div class="overflow-x-auto">
+        <div class="table-scroll">
             <table class="data-table">
                 <thead>
                     <tr>
@@ -56,11 +56,15 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($rows as $i => $r): ?>
+                    <?php foreach ($rows as $i => $r): $tid = (int) $r['transaction_id']; ?>
                         <tr>
                             <td class="text-muted-foreground tabular-nums"><?= $i + 1 ?></td>
                             <td class="font-medium tabular-nums whitespace-nowrap">
-                                <a href="<?= site_url('transaksi/' . (int) $r['transaction_id']) ?>" class="text-primary hover:underline"><?= esc($r['doc_no']) ?></a>
+                                <button type="button"
+                                        @click="$store.detailDrawer.openUrl('<?= site_url('transaksi/' . $tid . '/drawer') ?>', 'Detail <?= esc($r['doc_no'], 'js') ?>', '<?= esc(tgl_indo($r['txn_date'], true), 'js') ?>')"
+                                        class="underline decoration-dotted hover:decoration-solid">
+                                    <?= esc($r['doc_no']) ?>
+                                </button>
                             </td>
                             <td class="tabular-nums whitespace-nowrap"><?= esc(tgl_indo($r['txn_date'])) ?></td>
                             <td class="max-w-xs">

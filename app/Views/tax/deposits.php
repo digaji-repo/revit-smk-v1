@@ -7,25 +7,43 @@
         <p class="text-xs text-muted-foreground mt-0.5">Pilih baris pajak yang belum disetor (satu jenis pajak per setoran) lalu catat Kode Billing dan NTPN.</p>
     </div>
 
-    <!-- Pajak Belum Disetor -->
-    <form action="<?= site_url('pajak/setor') ?>" method="post" class="card overflow-hidden" x-data="bulkTable(<?= esc(json_encode(array_column($unpaid, 'id')), 'attr') ?>)">
+    <!-- Pajak Belum Disetor (dengan Modal Catat Bukti Setor & NTPN) -->
+    <form action="<?= site_url('pajak/setor') ?>" method="post" class="card overflow-hidden" x-data="{ ...bulkTable(<?= esc(json_encode(array_column($unpaid, 'id')), 'attr') ?>), depositModal: false }">
         <?= csrf_field() ?>
         <div class="px-4 py-3 border-b border-border flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold">Pajak Belum Disetor (<?= count($unpaid) ?> baris)</h2>
-            <span class="text-xs text-muted-foreground" x-text="selected.length + ' baris dipilih'"></span>
+            <div>
+                <h2 class="text-sm font-semibold">Pajak Belum Disetor (<?= count($unpaid) ?> baris)</h2>
+                <p class="text-[11px] text-muted-foreground" x-text="selected.length + ' baris dipilih (pilih satu jenis pajak yang sama per setoran)'"></p>
+            </div>
+            <?php if ($can('tax.deposit') && $unpaid !== []): ?>
+                <button type="button" @click="depositModal = true" :disabled="selected.length === 0" class="btn btn-primary btn-sm h-8">
+                    <?= lucide('shield-check', 14) ?> Catat Bukti Setor (<span x-text="selected.length"></span>)
+                </button>
+            <?php endif ?>
         </div>
 
-        <?php if ($can('tax.deposit') && $unpaid !== []): ?>
-            <div class="p-4 bg-muted/30 border-b border-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
-                <div><label class="form-label">Masa Pajak (YYYY-MM)</label><input type="month" name="masa_pajak" value="<?= date('Y-m') ?>" class="form-input h-9 text-xs"></div>
-                <div><label class="form-label">Tanggal Setor</label><input type="date" name="deposit_date" value="<?= date('Y-m-d') ?>" class="form-input h-9 text-xs"></div>
+        <!-- Modal Catat Bukti Setor & NTPN -->
+        <div x-show="depositModal" x-cloak @keydown.escape.window="depositModal = false" class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/60">
+            <div @click.outside="depositModal = false" class="w-full md:max-w-md rounded-t-xl md:rounded-lg border border-border bg-card p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-semibold">Catat Bukti Setor Pajak & NTPN</h3>
+                    <button type="button" @click="depositModal = false" class="btn btn-ghost btn-icon h-7 w-7"><?= lucide('x', 15) ?></button>
+                </div>
+                <p class="text-xs text-muted-foreground">Akan menyetor <strong x-text="selected.length"></strong> baris pajak terpilih.</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="form-label">Masa Pajak *</label><input type="month" name="masa_pajak" value="<?= date('Y-m') ?>" required class="form-input h-9 text-xs"></div>
+                    <div><label class="form-label">Tanggal Setor *</label><input type="date" name="deposit_date" value="<?= date('Y-m-d') ?>" required class="form-input h-9 text-xs"></div>
+                </div>
                 <div><label class="form-label">Kode Billing</label><input type="text" name="billing_code" placeholder="ID Billing e-Billing" class="form-input h-9 text-xs tabular-nums"></div>
                 <div><label class="form-label">NTPN</label><input type="text" name="ntpn" placeholder="Nomor Transaksi Penerimaan Negara" class="form-input h-9 text-xs font-mono"></div>
-                <button type="submit" :disabled="selected.length === 0" class="btn btn-primary btn-sm h-9">Catat Bukti Setor</button>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" @click="depositModal = false" class="btn btn-secondary btn-sm">Batal</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Simpan Bukti Setor</button>
+                </div>
             </div>
-        <?php endif ?>
+        </div>
 
-        <div class="overflow-x-auto">
+        <div class="table-scroll">
             <table class="data-table">
                 <thead>
                     <tr>
@@ -64,7 +82,7 @@
     <!-- Riwayat Bukti Setor -->
     <div class="card overflow-hidden">
         <div class="px-4 py-3 border-b border-border font-semibold text-sm">Riwayat Bukti Setor Pajak (<?= count($deposits) ?>)</div>
-        <div class="overflow-x-auto">
+        <div class="table-scroll">
             <table class="data-table">
                 <thead>
                     <tr><th>Jenis Pajak</th><th>Masa</th><th>Tgl Setor</th><th>Kode Billing</th><th>NTPN</th><th class="text-right">Jumlah</th><th>Status</th><?php if ($can('tax.deposit')): ?><th class="w-32">Aksi</th><?php endif ?></tr>

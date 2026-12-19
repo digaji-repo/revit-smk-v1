@@ -117,11 +117,14 @@
                             <h3 class="text-sm font-semibold">Konfirmasi Pembalikan Transaksi</h3>
                             <button type="button" data-close @click="close()" class="btn btn-ghost btn-icon h-7 w-7"><?= lucide('x', 15) ?></button>
                         </div>
-                        <p class="text-xs text-muted-foreground mb-3">Di layar kecil (&lt; md) modal ini otomatis menjadi bottom sheet yang dapat diseret ke bawah untuk menutup.</p>
+                        <p class="text-xs text-muted-foreground mb-3">Modal Level 1 (CRUD) yang dapat membuka Modal Level 2 (Preview Bertingkat) di atasnya.</p>
                         <textarea class="form-textarea mb-3" placeholder="Alasan pembalikan (wajib diisi)..."></textarea>
-                        <div class="flex justify-end gap-2">
-                            <button type="button" @click="close()" class="btn btn-secondary btn-sm">Batal</button>
-                            <button type="button" @click="close(); $store.toast.add({type:'info', title:'Contoh', message:'Aksi dijalankan.'})" class="btn btn-destructive btn-sm">Konfirmasi</button>
+                        <div class="flex flex-wrap justify-between gap-2">
+                            <button type="button" @click="$store.previewModal.openHtml('Pratinjau Level 2 (Modal Bertingkat)', '<div class=\'p-3 text-xs space-y-2\'><p class=\'font-semibold\'>Contoh Modal Bertingkat (z-70)</p><p class=\'text-muted-foreground\'>Modal pratinjau ini tampil di atas Modal CRUD Level 1 tanpa menutup form yang sedang diisi.</p></div>')" class="btn btn-outline btn-sm">Buka Preview Bertingkat</button>
+                            <div class="flex gap-2">
+                                <button type="button" @click="forceClose()" class="btn btn-secondary btn-sm">Batal</button>
+                                <button type="button" @click="forceClose(); $store.toast.add({type:'info', title:'Contoh', message:'Aksi dijalankan.'})" class="btn btn-destructive btn-sm">Konfirmasi</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -154,7 +157,7 @@
                 <button type="button" @click="clear()" class="btn btn-ghost btn-sm h-7">Bersihkan</button>
             </div>
         </div>
-        <div class="hidden md:block overflow-x-auto">
+        <div class="hidden md:block table-scroll">
             <table class="data-table">
                 <thead>
                     <tr>

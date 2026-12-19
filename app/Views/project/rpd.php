@@ -88,7 +88,7 @@
                     </div>
                 <?php endif ?>
             </div>
-            <div class="overflow-x-auto">
+            <div class="table-scroll">
                 <table class="data-table">
                     <thead>
                         <tr><th>Kode</th><th>Uraian Pekerjaan</th><th class="text-right">Vol</th><th class="text-right">Harga Satuan</th><th class="text-right">Rencana (Rp)</th><th class="text-right">Realisasi (Rp)</th><th class="text-right">Progres</th></tr>

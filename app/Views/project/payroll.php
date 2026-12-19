@@ -106,7 +106,7 @@
             <form action="<?= site_url('upah/simpan-hok') ?>" method="post">
                 <?= csrf_field() ?>
                 <input type="hidden" name="work_week_id" value="<?= (int) $selectedWeek['id'] ?>">
-                <div class="overflow-x-auto">
+                <div class="table-scroll">
                     <table class="data-table">
                         <thead>
                             <tr><th>Nama Pekerja</th><th>Peran</th><th class="text-right">Upah / HOK</th><th class="w-28 text-right">Jumlah HOK</th><th class="text-right">Total Upah (Rp)</th><th>Status BKT</th></tr>

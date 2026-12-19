@@ -121,11 +121,17 @@ final class HttpRoutesSmokeTest extends CIUnitTestCase
         $this->assertSame('294819.82', $byCode['PPN']['tax_amount']);
         $this->assertSame('40202.70', $byCode['PPH22']['tax_amount']);
 
-        // 2) Detail Transaksi & Kuitansi PDF
+        // 2) Detail Transaksi, Slide-Over Drawer & Kuitansi PDF
         $txn = $db->table('transactions')->where(['program_id' => $this->programId, 'doc_no' => '9/BK/2026'])->get()->getRowArray();
         $show = $this->withSession($this->adminSession)->get('/transaksi/' . (int) $txn['id']);
         $show->assertOK();
         $show->assertSee('9/BK/2026');
+
+        $drawer = $this->withSession($this->adminSession)
+            ->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])
+            ->get('/transaksi/' . (int) $txn['id'] . '/drawer');
+        $drawer->assertOK();
+        $drawer->assertSee('Pratinjau Kuitansi');
 
         $kPdf = $this->withSession($this->adminSession)->get('/kuitansi/' . (int) $txn['id'] . '/pdf');
         $kPdf->assertOK();

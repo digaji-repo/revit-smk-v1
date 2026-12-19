@@ -35,14 +35,29 @@
                         <?php if (! empty($sec['note'])): ?><p class="text-[11px] text-muted-foreground"><?= esc($sec['note']) ?></p><?php endif ?>
                     </div>
                     <?php if ($can('master.write')): ?>
-                        <form action="<?= site_url('biaya-manajemen/seksi/' . (int) $sec['id']) ?>" method="post" class="flex items-center gap-2">
-                            <?= csrf_field() ?>
-                            <input type="text" name="total_amount" value="<?= esc((string) $sec['total_amount']) ?>" class="form-input h-8 text-xs text-right tabular-nums w-40">
-                            <button type="submit" class="btn btn-secondary btn-sm h-8">Simpan Pagu</button>
-                        </form>
+                        <div x-data="modalSheet(false)">
+                            <button type="button" @click="show()" class="btn btn-outline btn-sm h-8"><?= lucide('pencil', 13) ?> Ubah Pagu Seksi</button>
+                            <div x-show="open" x-cloak @keydown.escape.window="close()" class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/60">
+                                <div @click.outside="close()" x-ref="dialog" class="w-full md:max-w-md rounded-t-xl md:rounded-lg border border-border bg-card p-5">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h3 class="text-sm font-semibold">Ubah Pagu Seksi <?= esc(ucfirst($sec['section'])) ?></h3>
+                                        <button type="button" @click="close()" class="btn btn-ghost btn-icon h-7 w-7"><?= lucide('x', 15) ?></button>
+                                    </div>
+                                    <form action="<?= site_url('biaya-manajemen/seksi/' . (int) $sec['id']) ?>" method="post" class="space-y-3">
+                                        <?= csrf_field() ?>
+                                        <?= view_cell('App\Cells\MoneyInputCell', ['name' => 'total_amount', 'label' => 'Total Pagu Seksi *', 'value' => (string) $sec['total_amount'], 'required' => true]) ?>
+                                        <div><label class="form-label">Catatan</label><textarea name="note" class="form-textarea"><?= esc($sec['note'] ?? '') ?></textarea></div>
+                                        <div class="flex justify-end gap-2 pt-2">
+                                            <button type="button" @click="close()" class="btn btn-secondary btn-sm">Batal</button>
+                                            <button type="submit" class="btn btn-primary btn-sm">Simpan Pagu</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                     <?php endif ?>
                 </div>
-                <div class="overflow-x-auto">
+                <div class="table-scroll">
                     <table class="data-table">
                         <thead><tr><th class="w-20">Kode</th><th>Uraian Pos Biaya</th><th class="text-right w-28">Bobot</th><th class="text-right w-44">Pagu Maksimal (Rp)</th></tr></thead>
                         <tbody>

@@ -30,6 +30,7 @@ $routes->group('', ['filter' => 'auth'], static function (RouteCollection $route
     $routes->get('bkt/tambah', 'Finance\CashBookController::createForm');
     $routes->post('bkt/store', 'Finance\CashBookController::storeExpense');
     $routes->get('transaksi/(:num)', 'Finance\CashBookController::show/$1');
+    $routes->get('transaksi/(:num)/drawer', 'Finance\CashBookController::drawer/$1');
     $routes->post('transaksi/(:num)/approve', 'Finance\CashBookController::approve/$1');
     $routes->post('transaksi/(:num)/reverse', 'Finance\CashBookController::reverse/$1');
     $routes->post('transaksi/(:num)/lampiran', 'Finance\AttachmentController::upload/$1');

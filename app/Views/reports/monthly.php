@@ -19,7 +19,9 @@
                         <?php endforeach ?>
                     </select>
                 </form>
-                <a href="<?= site_url('laporan/bulanan/print?period_id=' . $pId) ?>" target="_blank" class="btn btn-outline btn-sm h-9"><?= lucide('printer', 15) ?> Cetak</a>
+                <button type="button"
+                        @click="$store.previewModal.openIframe('Pratinjau Laporan Keuangan Bulanan', '<?= site_url('laporan/bulanan/print?period_id=' . $pId) ?>')"
+                        class="btn btn-outline btn-sm h-9"><?= lucide('eye', 15) ?> Pratinjau</button>
                 <a href="<?= site_url('laporan/bulanan/pdf?period_id=' . $pId) ?>" target="_blank" class="btn btn-secondary btn-sm h-9"><?= lucide('file-text', 15) ?> PDF</a>
                 <a href="<?= site_url('laporan/bulanan/excel?period_id=' . $pId) ?>" class="btn btn-primary btn-sm h-9"><?= lucide('download', 15) ?> Excel (.xlsx)</a>
             </div>
@@ -38,7 +40,7 @@
         </div>
 
         <div class="card overflow-hidden">
-            <div class="overflow-x-auto">
+            <div class="table-scroll">
                 <table class="data-table">
                     <thead>
                         <tr>
