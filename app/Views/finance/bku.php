@@ -7,7 +7,7 @@
             <h1 class="text-xl font-semibold tracking-tight">Buku Kas Umum (BKU)</h1>
             <p class="text-xs text-muted-foreground mt-0.5">Dibentuk otomatis dari transaksi Bank & Kas Tunai beserta klasifikasi biaya (a/b/c/d) dan posisi penutupan kas.</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             <form method="get" class="flex items-center gap-2">
                 <select name="period_id" onchange="this.form.submit()" class="form-select h-9 text-xs w-48">
                     <option value="">Semua Periode</option>
@@ -18,7 +18,13 @@
                     <?php endforeach ?>
                 </select>
             </form>
-            <a href="<?= site_url('laporan/bulanan' . ($selectedPeriod ? '?period_id=' . (int) $selectedPeriod['id'] : '')) ?>" class="btn btn-primary btn-sm h-9">
+            <?php $qs = $selectedPeriod ? '?period_id=' . (int) $selectedPeriod['id'] : ''; ?>
+            <button type="button"
+                    @click="$store.previewModal.openIframe('Pratinjau Buku Kas Umum (BKU)', '<?= site_url('bku/print' . $qs) ?>')"
+                    class="btn btn-outline btn-sm h-9"><?= lucide('eye', 14) ?> <span class="hidden sm:inline">Pratinjau</span></button>
+            <a href="<?= site_url('bku/pdf' . $qs) ?>" target="_blank" class="btn btn-outline btn-sm h-9"><?= lucide('file-text', 14) ?> PDF</a>
+            <a href="<?= site_url('bku/excel' . $qs) ?>" class="btn btn-secondary btn-sm h-9"><?= lucide('download', 14) ?> Excel</a>
+            <a href="<?= site_url('laporan/bulanan' . $qs) ?>" class="btn btn-primary btn-sm h-9">
                 <?= lucide('file-spreadsheet', 15) ?> Laporan Bulanan
             </a>
         </div>

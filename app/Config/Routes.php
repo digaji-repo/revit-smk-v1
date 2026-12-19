@@ -22,12 +22,18 @@ $routes->group('', ['filter' => 'auth'], static function (RouteCollection $route
     // UI Kit Gallery
     $routes->get('ui', 'UiGalleryController::index');
 
-    // Buku Keuangan (Fase 2)
+    // Buku Keuangan (Fase 2) + Ekspor Pratinjau/PDF/Excel
     $routes->get('buku-bank', 'Finance\BankBookController::index');
+    $routes->get('buku-bank/print', 'Report\BookExportController::printBook/bank');
+    $routes->get('buku-bank/pdf', 'Report\BookExportController::pdfBook/bank');
+    $routes->get('buku-bank/excel', 'Report\BookExportController::excelBook/bank');
     $routes->post('buku-bank/tranche', 'Finance\BankBookController::storeTranche');
     $routes->post('buku-bank/withdraw', 'Finance\BankBookController::storeWithdrawal');
 
     $routes->get('bkt', 'Finance\CashBookController::index');
+    $routes->get('bkt/print', 'Report\BookExportController::printBook/bkt');
+    $routes->get('bkt/pdf', 'Report\BookExportController::pdfBook/bkt');
+    $routes->get('bkt/excel', 'Report\BookExportController::excelBook/bkt');
     $routes->get('bkt/tambah', 'Finance\CashBookController::createForm');
     $routes->post('bkt/store', 'Finance\CashBookController::storeExpense');
     $routes->get('transaksi/(:num)', 'Finance\CashBookController::show/$1');
@@ -38,6 +44,9 @@ $routes->group('', ['filter' => 'auth'], static function (RouteCollection $route
     $routes->get('lampiran/(:num)', 'Finance\AttachmentController::download/$1');
 
     $routes->get('bku', 'Finance\GeneralLedgerController::index');
+    $routes->get('bku/print', 'Report\BookExportController::printBook/bku');
+    $routes->get('bku/pdf', 'Report\BookExportController::pdfBook/bku');
+    $routes->get('bku/excel', 'Report\BookExportController::excelBook/bku');
 
     // API JSON internal (terautentikasi)
     $routes->get('api/tax/preview', 'Finance\CashBookController::taxPreviewApi');
@@ -45,6 +54,9 @@ $routes->group('', ['filter' => 'auth'], static function (RouteCollection $route
 
     // Pajak, Bukti Setor & Pengaturan Pajak (Fase 3)
     $routes->get('pajak', 'Tax\TaxBookController::index');
+    $routes->get('pajak/print', 'Report\BookExportController::printBook/pajak');
+    $routes->get('pajak/pdf', 'Report\BookExportController::pdfBook/pajak');
+    $routes->get('pajak/excel', 'Report\BookExportController::excelBook/pajak');
     $routes->get('pajak/setor', 'Tax\TaxDepositController::index');
     $routes->post('pajak/setor', 'Tax\TaxDepositController::store');
     $routes->post('pajak/setor/(:num)/ntpn', 'Tax\TaxDepositController::updateNtpn/$1');

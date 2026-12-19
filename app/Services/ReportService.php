@@ -110,6 +110,7 @@ final class ReportService
             'school'       => $school,
             'program'      => $program,
             'period'       => $period,
+            'periodLabel'  => strtoupper(nama_bulan((int) $period['month'])) . ' ' . $period['year'],
             'endDate'      => $endDate,
             'officials'    => $officials,
             'bankOpening'  => $bankOpening,
@@ -119,12 +120,105 @@ final class ReportService
             'bkuClosing'   => bcadd($bankClosing, $cashClosing, 2),
             'bankLedger'   => $bankLedger,
             'cashLedger'   => $cashLedger,
+            'bkuRows'      => $this->getBkuRows($programId, $periodId),
             'txns'         => $txns,
             'itemsByTxn'   => $itemsByTxn,
             'catTotals'    => $catTotals,
             'totalExpense' => $totalExpense,
             'taxBook'      => $taxBook,
         ];
+    }
+
+    /** Data ekspor untuk buku tunggal (Buku Bank, BKT, BKU, Buku Pajak) — bisa 1 periode atau semua periode. */
+    public function getBookExportData(int $programId, ?int $periodId = null): array
+    {
+        $db = $this->db();
+        if ($periodId) {
+            $period = $db->table('periods')->where(['id' => $periodId, 'program_id' => $programId])->get()->getRowArray();
+            if ($period) {
+                return $this->getMonthlyReportData($programId, $period);
+            }
+        }
+
+        $program   = $db->table('programs')->where('id', $programId)->get()->getRowArray();
+        $school    = $db->table('schools')->where('id', (int) $program['school_id'])->get()->getRowArray();
+        $officials = $this->getOfficials($programId);
+        $bankAcc   = $db->table('accounts')->where(['program_id' => $programId, 'type' => 'BANK'])->get()->getRowArray();
+        $cashAcc   = $db->table('accounts')->where(['program_id' => $programId, 'type' => 'CASH'])->get()->getRowArray();
+
+        $bankLedger = $bankAcc
+            ? $db->query('SELECT * FROM v_ledger WHERE account_id = ? ORDER BY txn_date ASC, seq_no ASC, id ASC', [(int) $bankAcc['id']])->getResultArray()
+            : [];
+        $cashLedger = $cashAcc
+            ? $db->query('SELECT * FROM v_ledger WHERE account_id = ? ORDER BY txn_date ASC, seq_no ASC, id ASC', [(int) $cashAcc['id']])->getResultArray()
+            : [];
+
+        $bankOpening = $bankAcc ? (string) $bankAcc['opening_balance'] : '0.00';
+        $cashOpening = $cashAcc ? (string) $cashAcc['opening_balance'] : '0.00';
+        $bankClosing = $bankLedger !== [] ? (string) $bankLedger[array_key_last($bankLedger)]['saldo'] : $bankOpening;
+        $cashClosing = $cashLedger !== [] ? (string) $cashLedger[array_key_last($cashLedger)]['saldo'] : $cashOpening;
+
+        $cashIds    = array_map(static fn ($r) => (int) $r['id'], $cashLedger);
+        $itemsByTxn = [];
+        if ($cashIds !== []) {
+            $items = $db->table('transaction_items i')
+                ->select('i.*, c.code AS cat_code')
+                ->join('cost_categories c', 'c.id = i.category_id', 'left')
+                ->whereIn('i.transaction_id', $cashIds)
+                ->orderBy('i.line_no', 'ASC')
+                ->get()->getResultArray();
+            foreach ($items as $it) {
+                $itemsByTxn[(int) $it['transaction_id']][] = $it;
+            }
+        }
+
+        $catTotals = ['a' => '0.00', 'b' => '0.00', 'c' => '0.00', 'd' => '0.00'];
+        $catRows   = $db->query('SELECT category_code, SUM(total) AS total FROM v_monthly_cost WHERE program_id = ? GROUP BY category_code', [$programId])->getResultArray();
+        foreach ($catRows as $cr) {
+            $catTotals[$cr['category_code']] = (string) $cr['total'];
+        }
+        $totalExpense = bcadd(bcadd($catTotals['a'], $catTotals['b'], 2), bcadd($catTotals['c'], $catTotals['d'], 2), 2);
+
+        return [
+            'school'       => $school,
+            'program'      => $program,
+            'period'       => null,
+            'periodLabel'  => 'SEMUA PERIODE — TAHUN ' . $program['fiscal_year'],
+            'endDate'      => date('Y-m-d'),
+            'officials'    => $officials,
+            'bankOpening'  => $bankOpening,
+            'cashOpening'  => $cashOpening,
+            'bankClosing'  => $bankClosing,
+            'cashClosing'  => $cashClosing,
+            'bkuClosing'   => bcadd($bankClosing, $cashClosing, 2),
+            'bankLedger'   => $bankLedger,
+            'cashLedger'   => $cashLedger,
+            'bkuRows'      => $this->getBkuRows($programId, null),
+            'txns'         => [],
+            'itemsByTxn'   => $itemsByTxn,
+            'catTotals'    => $catTotals,
+            'totalExpense' => $totalExpense,
+            'taxBook'      => $this->getTaxBookRows($programId, null),
+        ];
+    }
+
+    public function getBkuRows(int $programId, ?int $periodId = null): array
+    {
+        $bind = [$programId];
+        $sql  = "SELECT t.id, t.txn_date, t.seq_no, t.doc_no, t.txn_type, t.direction, t.description, t.amount,
+                        a.type AS account_type, c.code AS cat_code, c.name AS cat_name
+                 FROM transactions t
+                 JOIN accounts a ON a.id = t.account_id
+                 LEFT JOIN cost_categories c ON c.id = t.category_id
+                 WHERE t.program_id = ? AND t.status = 'posted'
+                   AND NOT (a.type = 'CASH' AND t.txn_type = 'cash_withdrawal')";
+        if ($periodId) {
+            $sql .= ' AND t.period_id = ?';
+            $bind[] = $periodId;
+        }
+        $sql .= ' ORDER BY t.txn_date ASC, t.id ASC';
+
+        return $this->db()->query($sql, $bind)->getResultArray();
     }
 
     /** Daftar baris Buku Pembantu Pajak (dikelompokkan per kuitansi/transaksi, lengkap dengan kolom Terima Toko). */

@@ -7,7 +7,7 @@
             <h1 class="text-xl font-semibold tracking-tight">Buku Pembantu Pajak</h1>
             <p class="text-xs text-muted-foreground mt-0.5">Rekap DPP, PPN, PPh 22, PPh 21, PPh 4(2), PPh 23, dan Terima Toko otomatis dari transaksi posted.</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             <form method="get">
                 <select name="period_id" onchange="this.form.submit()" class="form-select h-9 text-xs w-44">
                     <option value="">Semua Periode</option>
@@ -18,6 +18,12 @@
                     <?php endforeach ?>
                 </select>
             </form>
+            <?php $qs = $periodId ? '?period_id=' . (int) $periodId : ''; ?>
+            <button type="button"
+                    @click="$store.previewModal.openIframe('Pratinjau Buku Pembantu Pajak', '<?= site_url('pajak/print' . $qs) ?>')"
+                    class="btn btn-outline btn-sm h-9"><?= lucide('eye', 14) ?> <span class="hidden sm:inline">Pratinjau</span></button>
+            <a href="<?= site_url('pajak/pdf' . $qs) ?>" target="_blank" class="btn btn-outline btn-sm h-9"><?= lucide('file-text', 14) ?> PDF</a>
+            <a href="<?= site_url('pajak/excel' . $qs) ?>" class="btn btn-secondary btn-sm h-9"><?= lucide('download', 14) ?> Excel</a>
             <a href="<?= site_url('pajak/setor') ?>" class="btn btn-primary btn-sm h-9"><?= lucide('shield-check', 15) ?> Bukti Setor & NTPN</a>
         </div>
     </div>

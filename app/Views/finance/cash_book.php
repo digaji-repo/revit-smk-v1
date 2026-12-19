@@ -33,6 +33,13 @@ $firstCatId = (int) ($categories[0]['id'] ?? 1);
                 <button type="submit" class="btn btn-secondary btn-sm h-9">Filter</button>
             </form>
 
+            <?php $qs = $periodId ? '?period_id=' . (int) $periodId : ''; ?>
+            <button type="button"
+                    @click="$store.previewModal.openIframe('Pratinjau Buku Kas Tunai (BKT)', '<?= site_url('bkt/print' . $qs) ?>')"
+                    class="btn btn-outline btn-sm h-9" title="Pratinjau Cetak"><?= lucide('eye', 14) ?> <span class="hidden sm:inline">Pratinjau</span></button>
+            <a href="<?= site_url('bkt/pdf' . $qs) ?>" target="_blank" class="btn btn-outline btn-sm h-9"><?= lucide('file-text', 14) ?> PDF</a>
+            <a href="<?= site_url('bkt/excel' . $qs) ?>" class="btn btn-outline btn-sm h-9"><?= lucide('download', 14) ?> Excel</a>
+
             <?php if ($can('finance.write')): ?>
                 <!-- Modal CRUD Catat Belanja Tunai (Level 1) + Preview Modal Bertingkat (Level 2) -->
                 <div x-data="bktExpenseModal({ defaultDate: '<?= esc($defaultDate, 'js') ?>', firstCatId: '<?= $firstCatId ?>', taxPreviewUrl: '<?= site_url('api/tax/preview') ?>' })">

@@ -148,5 +148,20 @@ final class HttpRoutesSmokeTest extends CIUnitTestCase
         $mXlsx = $this->withSession($this->adminSession)->get('/laporan/bulanan/excel?period_id=' . (int) $nov['id']);
         $mXlsx->assertOK();
         $this->assertStringStartsWith('PK', (string) $mXlsx->response()->getBody());
+
+        // 4) Ekspor individual Print, PDF & Excel untuk Buku Bank, BKT, BKU, dan Buku Pajak
+        foreach (['buku-bank', 'bkt', 'bku', 'pajak'] as $prefix) {
+            $pHtml = $this->withSession($this->adminSession)->get("/{$prefix}/print?period_id=" . (int) $nov['id']);
+            $pHtml->assertOK();
+            $pHtml->assertSee('SMK Negeri 2 Pekalongan');
+
+            $pPdf = $this->withSession($this->adminSession)->get("/{$prefix}/pdf?period_id=" . (int) $nov['id']);
+            $pPdf->assertOK();
+            $this->assertStringStartsWith('%PDF-', (string) $pPdf->response()->getBody());
+
+            $pXlsx = $this->withSession($this->adminSession)->get("/{$prefix}/excel?period_id=" . (int) $nov['id']);
+            $pXlsx->assertOK();
+            $this->assertStringStartsWith('PK', (string) $pXlsx->response()->getBody());
+        }
     }
 }

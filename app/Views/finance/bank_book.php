@@ -19,6 +19,13 @@
                 </select>
             </form>
 
+            <?php $qs = $periodId ? '?period_id=' . (int) $periodId : ''; ?>
+            <button type="button"
+                    @click="$store.previewModal.openIframe('Pratinjau Buku Bank', '<?= site_url('buku-bank/print' . $qs) ?>')"
+                    class="btn btn-outline btn-sm h-9" title="Pratinjau Cetak"><?= lucide('eye', 14) ?> <span class="hidden sm:inline">Pratinjau</span></button>
+            <a href="<?= site_url('buku-bank/pdf' . $qs) ?>" target="_blank" class="btn btn-outline btn-sm h-9"><?= lucide('file-text', 14) ?> PDF</a>
+            <a href="<?= site_url('buku-bank/excel' . $qs) ?>" class="btn btn-outline btn-sm h-9"><?= lucide('download', 14) ?> Excel</a>
+
             <?php if ($can('finance.write')): ?>
                 <!-- Modal Catat Dana Masuk Tahap -->
                 <div x-data="modalSheet(false)">
