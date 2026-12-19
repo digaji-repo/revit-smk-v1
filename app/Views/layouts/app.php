@@ -66,6 +66,9 @@ foreach (['success' => 'Berhasil', 'error' => 'Gagal', 'warning' => 'Perhatian',
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?= csrf_hash() ?>">
     <title><?= esc(($title ?? 'SIM-REVIT') . ' — SIM Revitalisasi Sekolah') ?></title>
+    <link rel="icon" href="<?= base_url('assets/logo/favicon.ico') ?>" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('assets/logo/favicon.svg') ?>">
+    <link rel="apple-touch-icon" href="<?= base_url('assets/logo/apple-touch-icon.png') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -96,7 +99,7 @@ foreach (['success' => 'Berhasil', 'error' => 'Gagal', 'warning' => 'Perhatian',
            class="fixed inset-y-0 left-0 z-40 w-64 border-r border-border bg-card flex flex-col transition-all duration-200 lg:sticky lg:top-0 lg:h-screen shrink-0 no-print">
         <div class="h-14 px-3 border-b border-border flex items-center justify-between gap-2">
             <a href="<?= site_url('/') ?>" class="flex items-center gap-2.5 min-w-0" :class="$store.sidebar.collapsed ? 'lg:mx-auto' : ''" title="SIM-REVIT">
-                <span class="h-8 w-8 rounded-md bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">SR</span>
+                <img src="<?= base_url('assets/logo/logo-digaji.png') ?>" alt="Logo Digaji.id" class="h-8 w-8 rounded-md object-contain shrink-0">
                 <div class="min-w-0" :class="$store.sidebar.collapsed ? 'lg:hidden' : ''">
                     <div class="text-sm font-semibold leading-tight truncate">SIM-REVIT</div>
                     <div class="text-[11px] text-muted-foreground truncate">Keuangan Revitalisasi</div>
@@ -246,6 +249,19 @@ foreach (['success' => 'Berhasil', 'error' => 'Gagal', 'warning' => 'Perhatian',
         <main class="flex-1 p-4 md:p-6 max-w-[1440px] w-full mx-auto min-w-0">
             <?= $this->renderSection('content') ?>
         </main>
+
+        <!-- Slim Footer -->
+        <footer class="border-t border-border px-4 md:px-6 py-2.5 text-[11px] text-muted-foreground no-print">
+            <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+                <span>SIM-REVIT &copy; <?= date('Y') ?> · Sistem Keuangan Program Revitalisasi Sekolah</span>
+                <a href="https://digaji.id" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
+                    <span>Aplikasi ini dikembangkan oleh</span>
+                    <img src="<?= base_url('assets/logo/logo-tulisan-digaji.png') ?>" alt="Digaji.id" class="h-3.5 w-auto block dark:hidden">
+                    <img src="<?= base_url('assets/logo/logo-tulisan-digaji-dark.png') ?>" alt="Digaji.id" class="h-3.5 w-auto hidden dark:block">
+                </a>
+            </div>
+        </footer>
     </div>
 </div>
 
